@@ -145,6 +145,7 @@
   @media (min-width: 620px) { .phone { margin: 0 auto; } .sample { text-align: center; } }
   @media (min-width: 860px) { .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (min-width: 940px) { .styles, .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .styles .style.wide { grid-column: 1 / -1; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -219,6 +220,7 @@
       <p class="eyebrow">Styles</p>
       <h2>Pick a style. <span class="accent">We'll do the physics.</span></h2>
       <div class="styles">
+        <div class="style wide"><div class="ico" aria-hidden="true">📱</div><h3>Split-screen ad <span class="accent">· new</span></h3><p>Satisfying physics on top, your product video underneath. The battle holds attention while your product plays the whole time.</p></div>
         <div class="style"><div class="ico" aria-hidden="true">⚔️</div><h3>Battle</h3><p>Your logo on a ball, fighting it out in the ring. People watch to the end to see who wins.</p></div>
         <div class="style"><div class="ico" aria-hidden="true">🎵</div><h3>Marble song</h3><p>Marbles fall through pegs and play a song. Your brand rides along the whole way.</p></div>
         <div class="style"><div class="ico" aria-hidden="true">💧</div><h3>Melt to liquid</h3><p>Thousands of pieces in your colors pile up, then melt into liquid. Hard to look away.</p></div>
@@ -237,7 +239,7 @@
           <h3>Single video</h3>
           <p class="price">$99</p>
           <p class="per">One custom video</p>
-          <ul class="checks"><li>Delivered in 3 business days</li><li>1 free revision</li><li>Any of the 4 styles</li></ul>
+          <ul class="checks"><li>Delivered in 3 business days</li><li>1 free revision</li><li>Any of the 5 styles</li></ul>
           <a class="btn btn-ghost pay" data-link="single99" href="#">Get yours — $99 <span aria-hidden="true">→</span></a>
           <p class="soon" role="status" aria-live="polite"></p>
         </div>
@@ -268,7 +270,7 @@
       <h2>Four steps. <span class="accent">No calls.</span></h2>
       <ol class="steps">
         <li class="step"><div class="step-num">01</div><h3>Pay</h3><p>Pick a single video, a 3-pack or monthly.</p></li>
-        <li class="step"><div class="step-num">02</div><h3>Upload your logo and pick a style</h3><p>After checkout you land on a short form: logo, colors, style and any text you want on screen.</p></li>
+        <li class="step"><div class="step-num">02</div><h3>Upload your logo and pick a style</h3><p>After checkout you land on a short form: logo, colors, style, any text you want on screen, and your product video for split-screen ads.</p></li>
         <li class="step"><div class="step-num">03</div><h3>Get your video</h3><p>A vertical 1080×1920 MP4, sent by Google Drive link.</p></li>
         <li class="step"><div class="step-num">04</div><h3>1 free revision</h3><p>Want a different color or line of text? Tell us and we'll fix it once, free.</p></li>
       </ol>

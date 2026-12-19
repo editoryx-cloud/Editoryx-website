@@ -42,7 +42,7 @@
     <h2>Send us your details</h2>
     <ol id="list"></ol>
     <a class="btn" id="mail" href="mailto:hello@editoryx.co">Email us your details →</a>
-    <p class="small">The button opens your email app with everything filled in. Attach your logo and hit send. Or just reply to your Stripe receipt, or write to <a href="mailto:hello@editoryx.co">hello@editoryx.co</a>.</p>
+    <p class="small">The button opens your email app with everything filled in. Attach your logo (and paste a link to your video if you have one) and hit send. Or just reply to your Stripe receipt, or write to <a href="mailto:hello@editoryx.co">hello@editoryx.co</a>.</p>
     <p class="ref" id="ref"></p>
   </div>
 
@@ -57,6 +57,9 @@
     name5: { tag: 'Bouncesmith · Your name on a ball', battle: true,
       list: ['Your logo is optional for the $5 name ball. The name you typed at checkout is what goes on the ball.', 'Ball color you want (orange, pink, cyan, yellow, purple, green or surprise me).', 'Anything else about who you want to fight.'],
       after: "Battles usually post within 7 days. We'll email you the link when yours is live. If we can't make your battle within 14 days, you get a full refund." },
+    sponsor49: { tag: 'Bouncesmith · Sponsored battle', battle: true,
+      list: ['Your logo (transparent PNG works best).', 'Your product or promo video for the bottom half (15 to 60 seconds, vertical is best). No video? Send 3 to 5 photos instead.', 'A short line of text for the ball or the screen (optional, like "20% off this week").', 'Your website or @handle exactly as it should appear on screen.', 'Ball color you want and who you want to fight (or surprise me).'],
+      after: "Sponsored battles usually post within 7 days. We'll email you the YouTube link and the video file to post on your own pages. If we can't make your battle within 14 days, you get a full refund." },
     company25: { tag: 'Bouncesmith · Company battle slot', battle: true,
       list: ['Your logo (transparent PNG works best).', 'Ball color you want.', 'Who you want to fight (a country, a team, or surprise me).'],
       after: "Battles usually post within 7 days. We'll email you the link and the video file to post on your own pages. If we can't make your battle within 14 days, you get a full refund." },
@@ -75,7 +78,7 @@
   if (session) document.getElementById('ref').textContent = 'Order reference: ' + session;
   var lines = ['Order: ' + (it.tag || product), session ? 'Order reference: ' + session : '', ''];
   list.forEach(function (t) { lines.push('- ' + t.split(' (')[0].replace(/\.$/, '') + ': '); });
-  lines.push('', '(Attach your logo to this email.)');
+  lines.push('', product === 'sponsor49' || !it.battle ? '(Attach your logo. For your video: attach it if it\'s small, or paste a Google Drive, Dropbox or WeTransfer link here.)' : '(Attach your logo to this email.)');
   var subject = (it.battle ? 'Bouncesmith order' : 'Editoryx Motion order') + (session ? ' ' + session.slice(-8) : '');
   document.getElementById('mail').href = 'mailto:hello@editoryx.co?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
 })();

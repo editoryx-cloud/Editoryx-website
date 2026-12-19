@@ -12,11 +12,11 @@
 <link rel="canonical" href="https://editoryx.co">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://editoryx.co">
-<meta property="og:title" content="Editoryx — We Edit. You Create.">
+<meta property="og:title" content="Editoryx AI — Upload raw. Post ready.">
 <meta property="og:description" content="Editoryx AI edits your videos for you, from $15 a reel. Prefer a person? Human editing plans from $25/video.">
 <meta property="og:image" content="https://editoryx.co/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Editoryx — We Edit. You Create.">
+<meta name="twitter:title" content="Editoryx AI — Upload raw. Post ready.">
 <meta name="twitter:description" content="Professional video editing for content creators and businesses. Plans from $25/video.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -313,6 +313,15 @@
   .ai-does { margin-top: clamp(28px, 4vw, 40px); padding-top: 22px; border-top: 1px solid var(--line); }
   .ai-sub { margin-top: clamp(44px, 6vw, 64px); font-family: var(--display); font-weight: 800; font-size: clamp(1.4rem, 3.2vw, 2rem); letter-spacing: -0.01em; line-height: 1.1; }
   .ai-save { color: var(--accent); font-size: 0.9rem; font-weight: 500; margin-top: 6px; }
+  .vs { display: grid; gap: 16px; margin-top: clamp(32px, 5vw, 48px); }
+  .vs-col { border: 1px solid var(--line); border-radius: 2px; padding: clamp(22px, 3vw, 28px); }
+  .vs-col.win { border-color: var(--accent); background: #141414; }
+  .vs-col h4 { margin: 0 0 14px; font-family: var(--display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; }
+  .vs-col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; color: var(--muted); font-weight: 300; }
+  .vs-col li::before { content: "✕"; margin-right: 0.6em; color: #8a8a84; }
+  .vs-col.win ul { color: var(--text, #f5f5f0); }
+  .vs-col.win li::before { content: "✓"; color: var(--accent); }
+  @media (min-width: 760px) { .vs { grid-template-columns: 1fr 1fr; } }
   .ai-alt { margin-top: 22px; color: var(--muted); font-weight: 300; }
   .ai-alt a { color: var(--accent); }
   @media (min-width: 760px) { .ai-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -400,8 +409,8 @@
     <div class="hero-ghost" aria-hidden="true">EDIT</div>
     <div class="wrap">
       <p class="tag">New: Editoryx AI — Est. 2025</p>
-      <h1><span class="line"><span>We edit.</span></span><span class="line"><span class="accent">You create.</span></span></h1>
-      <p class="hero-lede">Editoryx AI edits your videos for you: cuts, captions, zooms and clean sound. Prefer a person? Our human editors are still here.</p>
+      <h1><span class="line"><span>Upload raw.</span></span><span class="line"><span class="accent">Post ready.</span></span></h1>
+      <p class="hero-lede">Editoryx AI edits your videos for you: cuts, captions, zooms and clean sound, back within 24 hours. No apps to learn, no timeline to fight. Prefer a person? Our human editors are still here.</p>
       <div class="hero-actions">
         <a class="btn btn-accent" href="#ai">Try Editoryx AI</a>
         <a class="btn btn-ghost" href="#pricing">Human editing plans</a>
@@ -456,6 +465,28 @@
         </div>
       </div>
 
+      <h3 class="ai-sub">Why not just edit it yourself?</h3>
+      <div class="vs">
+        <div class="vs-col">
+          <h4>Editing it yourself</h4>
+          <ul>
+            <li>Hours in an editing app for every video</li>
+            <li>Fixing auto-captions word by word</li>
+            <li>Guessing where to cut and zoom</li>
+            <li>Learning new tools and trends</li>
+          </ul>
+        </div>
+        <div class="vs-col win">
+          <h4>Editoryx AI</h4>
+          <ul>
+            <li>Upload and get back to creating</li>
+            <li>Captions synced to your voice, checked before delivery</li>
+            <li>Reads your niche: calm videos stay calm, hype videos hit hard</li>
+            <li>Learns your style from videos you love, plus a free round of changes</li>
+          </ul>
+        </div>
+      </div>
+
       <h3 class="ai-sub">Long + short together</h3>
       <p class="lede">Most creators post a long video and cut reels from it. Bundle them and save.</p>
       <div class="ai-grid">
@@ -492,6 +523,7 @@
         <li>Matches the tone of your niche</li>
         <li>Upload reference videos and it copies the style</li>
         <li>Leave notes on every upload</li>
+        <li>One free round of changes</li>
         <li>Quality-checked before delivery</li>
         <li>Back within 24 hours</li>
       </ul>

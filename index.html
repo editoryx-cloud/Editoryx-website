@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Editoryx — Professional Video Editing Agency | Reels &amp; Long Form</title>
+<title>Editoryx — AI Video Editing + Human Editors | Reels &amp; Long Form</title>
 <meta name="author" content="Editoryx">
-<meta name="description" content="Editoryx is a subscription video editing agency for content creators and businesses. We edit your reels, shorts, and long form videos so you can focus on creating. Plans from $25/video.">
+<meta name="description" content="Editoryx AI edits your reels, shorts and long videos for you: cuts, captions, zooms and clean sound, back within 24 hours from $15. Prefer a person? Human editing plans from $25/video.">
 <meta name="keywords" content="video editing agency, reel editing service, content creator editing, outsource video editing, subscription video editing, short form video editor, YouTube video editing, Instagram reels editing, TikTok editing service, affordable video editing">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0A0A0A">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://editoryx.co">
 <meta property="og:title" content="Editoryx — We Edit. You Create.">
-<meta property="og:description" content="Professional video editing for content creators and businesses. Reels, shorts, and long form videos edited by real humans. Plans from $25/video.">
+<meta property="og:description" content="Editoryx AI edits your videos for you, from $15 a reel. Prefer a person? Human editing plans from $25/video.">
 <meta property="og:image" content="https://editoryx.co/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Editoryx — We Edit. You Create.">
@@ -302,6 +302,18 @@
     .choices.three .choice-note { grid-column: 1; margin-top: 4px; }
     .choices.three .choice-rate { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
   }
+  .ai-grid { display: grid; gap: 16px; margin-top: clamp(32px, 5vw, 48px); }
+  .ai-card { background: #141414; border: 1px solid var(--line); border-radius: 2px; padding: clamp(24px, 3.5vw, 32px); display: flex; flex-direction: column; }
+  .ai-card.featured { border-color: var(--accent); }
+  .ai-card h3 { margin: 14px 0 0; font-size: 1.15rem; }
+  .ai-card .pill { align-self: flex-start; }
+  .ai-card .trial-price { margin-top: 12px; white-space: nowrap; font-size: clamp(2.2rem, 4.6vw, 3rem); }
+  .ai-card .trial-desc { flex: 1; }
+  .ai-card .btn { margin-top: 22px; }
+  .ai-does { margin-top: clamp(28px, 4vw, 40px); padding-top: 22px; border-top: 1px solid var(--line); }
+  .ai-alt { margin-top: 22px; color: var(--muted); font-weight: 300; }
+  .ai-alt a { color: var(--accent); }
+  @media (min-width: 760px) { .ai-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (min-width: 620px) {
     .choices.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .trial { display: grid; grid-template-columns: 1fr auto; column-gap: 40px; align-items: center; }
@@ -375,7 +387,7 @@
   <div class="wrap header-inner">
     <a class="logo" href="#top" aria-label="Editoryx home">Editor<span class="accent">yx</span></a>
     <nav class="site-nav" aria-label="Main">
-      <a class="btn btn-ghost" href="#how">Learn more</a>
+      <a class="btn btn-ghost" href="#ai">Editoryx AI</a>
       <a class="btn btn-accent" href="#pricing">Subscribe</a>
     </nav>
   </div>
@@ -385,18 +397,18 @@
   <section class="hero" id="top">
     <div class="hero-ghost" aria-hidden="true">EDIT</div>
     <div class="wrap">
-      <p class="tag">Editing agency — Est. 2025</p>
+      <p class="tag">New: Editoryx AI — Est. 2025</p>
       <h1><span class="line"><span>We edit.</span></span><span class="line"><span class="accent">You create.</span></span></h1>
-      <p class="hero-lede">Editoryx handles the most tedious part of content creation — so you stay focused on what you do best.</p>
+      <p class="hero-lede">Editoryx AI edits your videos for you: cuts, captions, zooms and clean sound. Prefer a person? Our human editors are still here.</p>
       <div class="hero-actions">
-        <a class="btn btn-accent" href="#pricing">Build your plan</a>
-        <a class="btn btn-ghost" href="#contact">Get started</a>
+        <a class="btn btn-accent" href="#ai">Try Editoryx AI</a>
+        <a class="btn btn-ghost" href="#pricing">Human editing plans</a>
       </div>
       <ul class="stats">
-        <li><div class="stat-num" data-count="100" data-suffix="%">100%</div><div class="stat-label">Human edited</div></li>
-        <li><div class="stat-num" data-count="48" data-suffix="h">48h</div><div class="stat-label">Avg turnaround</div></li>
-        <li><div class="stat-num" data-count="3">3</div><div class="stat-label">Quality levels</div></li>
-        <li><div class="stat-num" data-count="25" data-prefix="$">$25</div><div class="stat-label">Per reel, starting</div></li>
+        <li><div class="stat-num" data-count="15" data-prefix="$">$15</div><div class="stat-label">Per AI reel edit</div></li>
+        <li><div class="stat-num" data-count="24" data-suffix="h">24h</div><div class="stat-label">AI edits back within</div></li>
+        <li><div class="stat-num" data-count="48" data-suffix="h">48h</div><div class="stat-label">Human edits, avg</div></li>
+        <li><div class="stat-num" data-count="25" data-prefix="$">$25</div><div class="stat-label">Per human reel, starting</div></li>
       </ul>
     </div>
   </section>
@@ -412,9 +424,52 @@
     </div>
   </div>
 
+  <section class="section" id="ai">
+    <div class="wrap">
+      <p class="eyebrow">New · Editoryx AI</p>
+      <h2>Raw footage in.<br>Finished edit out.</h2>
+      <p class="lede">Pay, drop your clips into your private studio, and Editoryx AI does the edit. No software to learn, no back-and-forth.</p>
+
+      <div class="ai-grid">
+        <div class="ai-card">
+          <span class="pill">Try it</span>
+          <h3>Trial reel</h3>
+          <p class="trial-price">$10<small>one reel</small></p>
+          <p class="trial-desc">See what Editoryx AI does with one of your clips.</p>
+          <a class="btn btn-accent" href="https://buy.stripe.com/eVqeV6fn011D8gn9iP2Nq0T">Try Editoryx AI <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="ai-card featured">
+          <span class="pill">Most popular</span>
+          <h3>Reel edits</h3>
+          <p class="trial-price">$15<small>per reel</small></p>
+          <p class="trial-desc">Short videos for Reels, TikTok and Shorts. Buy 1 to 20 at a time.</p>
+          <a class="btn btn-accent" href="https://buy.stripe.com/00wdR24ImeSt8gn2Ur2Nq0R">Get reel edits <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="ai-card">
+          <span class="pill">YouTube</span>
+          <h3>Long video edits</h3>
+          <p class="trial-price">$45<small>per video</small></p>
+          <p class="trial-desc">Full videos up to 30 minutes, tightened and captioned.</p>
+          <a class="btn btn-accent" href="https://buy.stripe.com/28E6oA3Ei8u50NV8eL2Nq0S">Get long edits <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <ul class="checks ai-does">
+        <li>Cuts dead air and mistakes</li>
+        <li>Captions synced to your voice</li>
+        <li>Gentle zooms on key lines</li>
+        <li>Sound cleanup</li>
+        <li>Matches the tone of your niche</li>
+        <li>Quality-checked before delivery</li>
+        <li>Back within 24 hours</li>
+      </ul>
+      <p class="ai-alt">After you pay, you go straight to your private upload page. Want a person to edit instead? <a href="#pricing">See human editing plans</a>.</p>
+    </div>
+  </section>
+
   <section class="section" id="how">
     <div class="wrap">
-      <p class="eyebrow">Process</p>
+      <p class="eyebrow">Human editing</p>
       <h2>Simple as it gets.</h2>
       <p class="lede">Four steps between raw footage and publish-ready content.</p>
       <ol class="steps">
@@ -444,7 +499,7 @@
 
   <section class="section band" id="pricing">
     <div class="wrap">
-      <p class="eyebrow">Pricing</p>
+      <p class="eyebrow">Human editing plans</p>
       <h2>Build your own plan.<br>Pay for what you need.</h2>
       <p class="lede">Choose your content type, quality level, and how many videos you need per month. Your quote updates as you go.</p>
 
@@ -599,6 +654,7 @@
   <div class="wrap footer-inner">
     <a class="logo" href="#top" aria-label="Editoryx home">Editor<span class="accent">yx</span></a>
     <nav class="footer-nav" aria-label="Footer">
+      <a href="#ai">Editoryx AI</a>
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="#contact">Contact</a>

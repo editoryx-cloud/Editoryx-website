@@ -85,6 +85,10 @@
   .fine { margin-top: 18px; color: var(--muted); font-size: .85rem; font-weight: 300; }
 
   /* Styles */
+  .included { list-style: none; padding: 0; margin: clamp(32px, 5vw, 48px) 0 0; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+  .included li { border: 1px solid var(--line-strong); border-radius: 2px; padding: 20px 22px; color: var(--muted, #a9a9a9); line-height: 1.5; }
+  .included b { display: block; color: var(--text, #f2f2f2); margin-bottom: 4px; font-size: 1.05em; }
+  @media (min-width: 860px) { .included { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .styles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; margin-top: clamp(40px, 6vw, 64px); }
   .style { background: var(--card); border-top: 2px solid var(--accent); padding: clamp(22px, 3vw, 32px); }
   .style .ico { font-size: 1.6rem; }
@@ -167,7 +171,7 @@
     <div class="wrap">
       <p class="tag">Editoryx Motion · Motion ads</p>
       <h1>Scroll-stopping motion ads <span class="accent">for your brand.</span></h1>
-      <p class="hero-lede">Satisfying physics videos with your logo and colors — built to stop the scroll on TikTok, Reels and Shorts.</p>
+      <p class="hero-lede">Satisfying physics on top, your product underneath. Ads that stop the scroll on TikTok, Reels and Shorts and show people exactly what you sell.</p>
       <div class="hero-actions">
         <a class="btn btn-accent pay" data-link="single99" href="#pricing">Get yours — $99 <span aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="#samples">See samples</a>
@@ -192,23 +196,19 @@
           <figcaption>Editoryx AI<span>Our own ad · Split-screen ad</span></figcaption>
         </figure>
         <figure class="sample">
-          <div class="phone" style="--c1:#6AC8FE" aria-label="Sample marble song video for a made-up coffee brand">
-            <p class="top">Marble song</p><span class="ring"></span>
-            <span class="ball" style="left:37%;top:36%;background:#6AC8FE">BREW</span>
-            <span class="lbl">Sample video</span>
+          <div class="phone" aria-label="Sample split-screen ad for CHOSEN: a marble playing Amazing Grace on top, CHOSEN tees and prices underneath">
+            <video src="sample-split-chosen.mp4" poster="sample-split-chosen.jpg" autoplay muted loop playsinline preload="metadata"></video>
           </div>
-          <figcaption>Harbor Bean Coffee<span>Sample brand · Marble song</span></figcaption>
+          <figcaption>CHOSEN<span>Clothing brand · Marble song + products</span></figcaption>
         </figure>
         <figure class="sample">
-          <div class="phone" style="--c1:#FE6AC8" aria-label="Sample melt video for a made-up barbershop brand">
-            <p class="top">Melt to liquid</p><span class="ring"></span>
-            <span class="ball" style="left:37%;top:44%;background:#FE6AC8;animation-delay:-.6s">FADE</span>
-            <span class="lbl">Sample video</span>
+          <div class="phone" aria-label="Sample split-screen ad for Ironsharp: iron melting into a gold sword on top, the app's screens underneath">
+            <video src="sample-split-ironsharp.mp4" poster="sample-split-ironsharp.jpg" autoplay muted loop playsinline preload="metadata"></video>
           </div>
-          <figcaption>Fade Theory Barbers<span>Sample brand · Melt to liquid</span></figcaption>
+          <figcaption>Ironsharp<span>App launch · Melt to liquid + app screens</span></figcaption>
         </figure>
       </div>
-      <p class="fine">The Editoryx AI ad is our own. The other sample brands are made up for these examples.</p>
+      <p class="fine">All three are our own brands, made the same way we make yours. Tap a video for sound.</p>
     </div>
   </section>
 
@@ -217,12 +217,28 @@
       <p class="eyebrow">Styles</p>
       <h2>Pick a style. <span class="accent">We'll do the physics.</span></h2>
       <div class="styles">
-        <div class="style wide"><div class="ico" aria-hidden="true">📱</div><h3>Split-screen ad <span class="accent">· new</span></h3><p>Satisfying physics on top, your product video underneath. The battle holds attention while your product plays the whole time.</p></div>
+        <div class="style wide"><div class="ico" aria-hidden="true">📱</div><h3>Split-screen ad <span class="accent">· every video</span></h3><p>Satisfying physics on top to stop the scroll, your product underneath the whole time: your shirts, your app, your service. Viewers know what you sell in the first second.</p></div>
         <div class="style"><div class="ico" aria-hidden="true">⚔️</div><h3>Battle</h3><p>Your logo on a ball, fighting it out in the ring. People watch to the end to see who wins.</p></div>
         <div class="style"><div class="ico" aria-hidden="true">🎵</div><h3>Marble song</h3><p>Marbles fall through pegs and play a song. Your brand rides along the whole way.</p></div>
         <div class="style"><div class="ico" aria-hidden="true">💧</div><h3>Melt to liquid</h3><p>Thousands of pieces in your colors pile up, then melt into liquid. Hard to look away.</p></div>
         <div class="style"><div class="ico" aria-hidden="true">🔁</div><h3>Sync loop</h3><p>Balls bounce until they line up perfectly, then loop forever with your logo in the middle.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="included">
+    <div class="wrap">
+      <p class="eyebrow">What you get</p>
+      <h2>Built to sell, <span class="accent">not just to look cool.</span></h2>
+      <p class="lede">A satisfying video nobody connects to your brand is wasted money. Every video we make follows the same rules the best-performing Shorts and Reels do.</p>
+      <ul class="included">
+        <li><b>Your product on screen the whole time.</b> Your photos, product video or app screens fill the bottom half while the physics holds attention up top.</li>
+        <li><b>Says what you sell in the first second.</b> A short line from frame one, so the right people stop scrolling and the wrong ones don't cost you.</li>
+        <li><b>Ends on your offer.</b> Your price, your link or your launch date. Not just a logo.</li>
+        <li><b>2 hook lines to test.</b> Same video, two different opening lines, so you can run both and keep the winner.</li>
+        <li><b>Ready for every platform.</b> 1080×1920, text kept clear of the TikTok, Reels and Shorts buttons, sound mixed to platform loudness.</li>
+        <li><b>Checked before you see it.</b> Every video goes through our retention checklist: hook, pacing, framing, sound and ending.</li>
+      </ul>
     </div>
   </section>
 
@@ -236,7 +252,7 @@
           <h3>Single video</h3>
           <p class="price">$99</p>
           <p class="per">One custom video</p>
-          <ul class="checks"><li>Delivered in 3 business days</li><li>1 free revision</li><li>Any of the 5 styles</li></ul>
+          <ul class="checks"><li>Your product on screen + offer ending</li><li>2 hook lines to test</li><li>Delivered in 3 business days</li><li>1 free revision</li></ul>
           <a class="btn btn-ghost pay" data-link="single99" href="#">Get yours — $99 <span aria-hidden="true">→</span></a>
           <p class="soon" role="status" aria-live="polite"></p>
         </div>
@@ -245,7 +261,7 @@
           <h3>3-pack</h3>
           <p class="price">$249</p>
           <p class="per">$83 a video</p>
-          <ul class="checks"><li>3 custom videos</li><li>All 3 within 7 business days</li><li>Mix any styles, 1 free revision each</li></ul>
+          <ul class="checks"><li>3 custom videos, 6 hook lines to test</li><li>Mix any styles</li><li>All 3 within 7 business days</li><li>1 free revision each</li></ul>
           <a class="btn btn-accent pay" data-link="pack249" href="#">Get the 3-pack <span aria-hidden="true">→</span></a>
           <p class="soon" role="status" aria-live="polite"></p>
         </div>
@@ -253,7 +269,7 @@
           <h3>Monthly</h3>
           <p class="price">$299<small>/mo</small></p>
           <p class="per">4 videos every month</p>
-          <ul class="checks"><li>1 new video every week</li><li>1 free revision each</li><li>Cancel anytime</li></ul>
+          <ul class="checks"><li>1 new video every week, 2 hook lines each</li><li>New products and offers as you launch them</li><li>1 free revision each</li><li>Cancel anytime</li></ul>
           <a class="btn btn-ghost pay" data-link="monthly299" href="#">Start monthly <span aria-hidden="true">→</span></a>
           <p class="soon" role="status" aria-live="polite"></p>
         </div>
@@ -267,7 +283,7 @@
       <h2>Four steps. <span class="accent">No calls.</span></h2>
       <ol class="steps">
         <li class="step"><div class="step-num">01</div><h3>Pay</h3><p>Pick a single video, a 3-pack or monthly.</p></li>
-        <li class="step"><div class="step-num">02</div><h3>Upload your logo and pick a style</h3><p>After checkout you land on a short form: logo, colors, style, any text you want on screen, and your product video for split-screen ads.</p></li>
+        <li class="step"><div class="step-num">02</div><h3>Upload your logo and pick a style</h3><p>After checkout you land on a short form: logo, colors, style, your offer, and your product photos, product video or app screenshots.</p></li>
         <li class="step"><div class="step-num">03</div><h3>Get your video</h3><p>A vertical 1080×1920 MP4, sent by Google Drive link.</p></li>
         <li class="step"><div class="step-num">04</div><h3>1 free revision</h3><p>Want a different color or line of text? Tell us and we'll fix it once, free.</p></li>
       </ol>
@@ -284,7 +300,7 @@
         <details><summary>How do revisions work?</summary><p>Every video includes 1 free revision: colors, text or style tweaks. Bigger changes after that are quoted first.</p></details>
         <details><summary>How fast is it?</summary><p>Counting from when we get your logo and details: a single video in 3 business days, a 3-pack all within 7 business days, and monthly plans get one new video every week. Ordering several videos at once? We'll email you a delivery date for each one.</p></details>
         <details><summary>Can I get a refund?</summary><p>Yes. You get a full refund any time before work on your video starts.</p></details>
-        <details><summary>What do I need to send?</summary><p>Your logo (SVG or PNG), your brand colors and the style you want. You confirm you own the logo or have permission to use it.</p></details>
+        <details><summary>What do I need to send?</summary><p>Your logo (SVG or PNG), your brand colors, the style you want, your offer (price, link or launch date) and a few product photos, a product video or app screenshots. You confirm you own the logo or have permission to use it.</p></details>
         <details><summary>How do I cancel monthly?</summary><p>Anytime, from the link in your Stripe receipt or by emailing <a href="mailto:hello@editoryx.co">hello@editoryx.co</a>.</p></details>
       </div>
     </div>
@@ -331,5 +347,6 @@ document.querySelectorAll('.pay').forEach(function (a) {
   });
 });
 </script>
+<script>document.querySelectorAll('.sample video').forEach(v=>v.addEventListener('click',()=>{document.querySelectorAll('.sample video').forEach(o=>{if(o!==v)o.muted=true});v.muted=!v.muted;if(v.paused)v.play();}));</script>
 </body>
 </html>

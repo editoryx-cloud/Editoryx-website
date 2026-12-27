@@ -52,11 +52,12 @@ body{min-height:100dvh;display:flex;flex-direction:column}main{flex:1}
 .tFoot .drop{align-items:center;justify-content:center;text-align:center}.tFoot .drop b{font-size:clamp(25px,2.4vw,34px);letter-spacing:-.045em}.tFoot .drop em{margin:14px 0 0;align-self:center;background:var(--ink);color:var(--pop)}
 .tFoot .drop.has{flex:none;padding:14px}.tFoot .drop.has b{font-size:20px}.tFoot .drop.has span,.tFoot .drop.has em{display:none}
 .tStyle .drop em{background:var(--ink);color:var(--pop);justify-self:start}
-.tStyle .drop.got{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:2px 16px;align-content:center;align-items:start}.tStyle .got .im{grid-row:1/4;height:112px;width:84px;object-fit:cover;border-radius:9px;background:var(--ink)}.tStyle .got b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile .files{overflow-y:auto;overscroll-behavior:contain}.tile:not(.tFoot) .files{max-height:200px}
+.tStyle .drop.got{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:2px 16px;align-content:center;align-items:start}.tStyle .got .im{grid-row:1/4;height:clamp(140px,24vh,300px);width:auto;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:var(--ink)}.tStyle .got .im.wide{aspect-ratio:16/9}.tStyle .got b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tNote{padding:14px 18px 6px}.tNote label small{font-weight:400;font-size:15.5px;letter-spacing:0;color:var(--soft);margin-left:6px}
 .tNote textarea{flex:1;border:0;padding:8px 0;resize:none;min-height:54px;border-radius:0;outline:0;background:none}
 .files{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}.files:empty{display:none}
-.tile .files{padding:0 14px 14px}.tFoot .files{flex:1;align-content:start;overflow:auto;padding-top:2px}
+.tile .files{padding:0 14px 14px}.tFoot .files{flex:1 1 0px;height:0;min-height:0;align-content:start;overflow:auto;padding-top:2px}
 .files li{position:relative;width:58px;height:58px;border-radius:9px;overflow:hidden;background:var(--ink)}
 .pic{width:100%;height:100%;object-fit:cover;display:grid;place-items:center;color:var(--pop);font-weight:600;font-size:12px}video.pic,img.pic{display:block}
 .files .txt{display:none}.files .x{position:absolute;right:0;top:0;width:26px;height:26px;font-size:17px;line-height:26px;background:var(--ink);color:#fff;border-radius:0 0 0 8px}
@@ -103,7 +104,8 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--soft);fon
  .hello{flex-wrap:nowrap;padding-block:6px;font-size:15px;line-height:1.25}.hello p{flex:1}.hello .btn{font-size:15px;padding:8px 12px;white-space:nowrap}.ways .drop b{font-size:15px}.ways .in{padding-inline:11px}
  .drop{padding:12px 11px}.drop b{font-size:17.5px}.tile:not(.tFoot) .drop span{font-size:14px;line-height:1.25}.tile:not(.tFoot) .drop em{padding:6px 11px;font-size:15px}
  .tFoot .drop em{margin-top:6px;padding:7px 14px}.tFoot .drop{padding:8px}.drop em{white-space:nowrap}.tNote textarea{min-height:40px;padding:4px 0}.tFoot .drop b{font-size:22px}.tile .files{padding:0 9px 9px}.files li{width:46px;height:46px}.tFoot .files li{height:62px}.tFoot .files .pic{height:50px}
- .tStyle .drop.got{display:flex}.tStyle .got .im{height:44px;width:100%}.tStyle .got b{font-size:15px}.tStyle .got span{display:none}
+ .tFoot .files{flex:none;height:auto;max-height:226px}.tile:not(.tFoot) .files{max-height:110px}
+ .tStyle .drop.got{display:flex}.tStyle .got .im,.tStyle .got .im.wide{height:150px;width:100%;aspect-ratio:auto}.tStyle .got b{font-size:15px}.tStyle .got span{display:none}
  .tNote{padding:11px 14px 4px}.tNote label{font-size:17.5px}.tNote label small{font-size:14px}
  .act{position:sticky;bottom:0;background:var(--bg);padding-top:2px}.act p{display:none}.go{width:100%;min-height:56px}
 }
@@ -121,7 +123,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--soft);fon
  <div class="new pad" id="builder">
   <div class="top"><h1>New edit</h1><div class="step" id="reelStep" hidden></div><div class="pick" id="kinds" role="group" aria-label="What are we making?"></div></div>
   <div class="board">
-   <div class="tile tFoot"><label class="drop" id="dropFootage"><input type="file" id="inFootage" accept="video/*,.mkv,.mxf" multiple><b>Drop your clips here</b><span>One clip or a few, up to 8 GB</span><em>Choose clips</em></label><ul class="files" id="listFootage"></ul></div>
+   <div class="tile tFoot"><label class="drop" id="dropFootage"><input type="file" id="inFootage" accept="video/*,.mkv,.mxf" multiple><b>Drop your clips here</b><span>Up to 30 clips, 8 GB total</span><em>Choose clips</em></label><ul class="files" id="listFootage"></ul></div>
    <div class="tile tStyle"><button class="drop" type="button" id="openFind"></button></div>
    <div class="tile tCaps"><label class="drop" id="dropCaptions"><input type="file" id="inCaptions" accept="image/png,image/jpeg,image/webp" multiple><b>Captions</b><span>Screenshot a style you like</span><em>Add</em></label><ul class="files" id="listCaptions"></ul></div>
    <div class="tile tBroll"><label class="drop" id="dropBroll"><input type="file" id="inBroll" accept="video/*,image/png,image/jpeg,image/webp,.mkv,.mxf" multiple><b>B-roll</b><span>Extra clips and photos</span><em>Add</em></label><ul class="files" id="listBroll"></ul></div>
@@ -149,7 +151,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--soft);fon
 <script src="demo.js"></script>
 <script>
 {
-const $=id=>document.getElementById(id), BASE=location.pathname.replace(/\/+$/,''), CHUNK=48*1024*1024;
+const $=id=>document.getElementById(id), BASE=location.pathname.replace(/\/+$/,''), CHUNK=4*1024*1024;
 const el=(tag,at,...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(at||{})){if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v)}e.append(...kids.filter(k=>k!=null));return e};
 const hex=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
 const size=n=>n>=1e9?(n/1e9).toFixed(1)+' GB':n>=1e6?Math.round(n/1e6)+' MB':Math.max(1,Math.round(n/1e3))+' KB';
@@ -163,41 +165,46 @@ const call=async(path,opts={})=>{const r=await fetch(BASE+path,{cache:'no-store'
 const post=(path,body)=>call(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
 const api=window.DEMO_API||{
   state:()=>call('/state'), draft:o=>call('/draft?order='+o), find:(q,kind)=>call('/find?'+new URLSearchParams({q,kind})),
-  add:(order,slot,u,offset)=>{const piece=u.file.slice(offset,Math.min(offset+CHUNK,u.file.size));return call('/add?'+new URLSearchParams({order,slot,id:u.id,name:u.file.name,offset,total:u.file.size}),{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:piece})},
-  remove:b=>post('/remove',b), submit:b=>post('/submit',b), logout:()=>post('/logout',{}), password:b=>post('/password',b), approve:name=>post('/approve',{name}), changes:(name,note)=>post('/changes',{name,note}),
+  add:(order,slot,u,offset)=>{const piece=u.file.slice(offset,Math.min(offset+CHUNK,u.file.size));const c=new AbortController(),t=setTimeout(()=>c.abort(),120000);return call('/add?'+new URLSearchParams({order,slot,id:u.id,name:u.file.name,offset,total:u.file.size}),{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:piece,signal:c.signal}).finally(()=>clearTimeout(t))},
+  about:link=>call('/about?'+new URLSearchParams({link})), remove:b=>post('/remove',b), submit:b=>post('/submit',b), logout:()=>post('/logout',{}), password:b=>post('/password',b), approve:name=>post('/approve',{name}), changes:(name,note)=>post('/changes',{name,note}),
   file:(p,dl)=>`${BASE}/file?path=${encodeURIComponent(p)}${dl?'&dl=1':''}`, thumb:(id,k)=>`https://i.ytimg.com/vi/${encodeURIComponent(id)}/${k==='reel'?'oardefault':'hq720'}.jpg`,
   thumb2:id=>`https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`, watch:id=>'https://www.youtube.com/watch?v='+encodeURIComponent(id)};
 
 // ---------- this edit ----------
 const SLOTS=['footage','refs','captions','broll'], cap=w=>w[0].toUpperCase()+w.slice(1), KEY='editoryx-draft-'+BASE;
-const MAX={footage:8*2**30,refs:500*2**20,captions:30*2**20,broll:2*2**30}, COUNT={footage:10,refs:8,captions:3,broll:60};
+const MAX={footage:8*2**30,refs:500*2**20,captions:30*2**20,broll:2*2**30}, COUNT={footage:30,refs:8,captions:3,broll:60};
 let state={ai:null,uploads:[],ready:[]}, files, order, kind='', reels=0, picked=null, sending=false, lastReady='';
 const blank=()=>{files={footage:[],refs:[],captions:[],broll:[]};order=hex();picked=null;reels=0};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({order,kind,reels,picked,note:$('note').value,link:$('link').value}))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({order,kind,reels,picked,note:$('note').value,link:$('link').value,waiting:[...SLOTS.flatMap(k=>files[k].filter(u=>u.file&&!u.done&&!u.error).map(u=>u.name)),...Array(missing).fill('')]}))}catch(e){}};
 blank();
 
-const queue=[];let busy=false;
+const queue=[];let busy=false,wake=()=>{};
+const nap=ms=>new Promise(ok=>{const t=setTimeout(ok,ms);wake=()=>{clearTimeout(t);ok()}});   // waits, but wakes up when the internet or the page comes back
+addEventListener('online',()=>wake());document.addEventListener('visibilitychange',()=>{if(!document.hidden){wake();stayOn()}});
+let lock=null;async function stayOn(){try{if(busy&&!document.hidden&&(!lock||lock.released))lock=await navigator.wakeLock.request('screen')}catch(e){}}
 async function pump(){
-  if(busy)return;busy=true;
+  if(busy)return;busy=true;stayOn();
   while(queue.length){const u=queue.shift();if(u.gone)continue;let tries=0;
     while(u.sent<u.file.size&&!u.gone){let r;try{r=await api.add(u.order,u.slot,u,u.sent)}catch(e){r={ok:false,status:0}}
-      if(r.ok){u.sent=r.received;tries=0;if(r.done){u.name=r.done;u.done=true}draw();continue}
-      if(r.status===409&&typeof r.received==='number')u.sent=r.received;
+      if(r.ok){u.sent=r.received;tries=0;u.wait=false;if(r.done){u.name=r.done;u.done=true;save()}draw();continue}
+      if(r.status===409&&typeof r.received==='number'){if(r.received>u.sent)tries=0;u.sent=r.received}
+      else if(r.status===409&&r.error==='still saving the last piece'){}
       else if(r.status===507||(r.status>=400&&r.status<500)){u.error=r.error||"That file didn't go through.";toast(u.error);break}
-      if(++tries>8){u.error='Connection lost. Remove it and try again.';break}
-      await new Promise(ok=>setTimeout(ok,1200*tries))}
+      u.wait=++tries>1;draw();await nap(Math.min(10000,1000*tries))}
     if(u.gone&&u.done)api.remove({order:u.order,slot:u.slot,name:u.name});
-    draw()}
-  busy=false}
-function add(slot,list){
+    save();draw()}
+  busy=false;if(lock)lock.release().catch(()=>{});lock=null}
+let missing=0;   // files that were still uploading when the page last closed
+function add(slot,list){let over=0,empty=0;missing=Math.max(0,missing-list.length);
   for(const f of list){
     const now=files[slot].filter(u=>!u.error);
-    if(now.length>=COUNT[slot]){toast(`That's the most files for this box (${COUNT[slot]}).`);break}
+    if(now.length>=COUNT[slot]){over++;continue}
     if(now.reduce((a,u)=>a+u.size,0)+f.size>MAX[slot]){toast(`${f.name} goes over the ${size(MAX[slot]).replace('.0','')} limit for this box.`);continue}
-    if(!f.size)continue;
+    if(!f.size){empty++;continue}
     const u={file:f,name:f.name,size:f.size,id:hex(),order,slot,sent:0};
     if(/^(image|video)\//.test(f.type))u.url=URL.createObjectURL(f);
     files[slot].push(u);queue.push(u)}
+  if(over)toast(`This box holds ${COUNT[slot]} files, so ${over} didn't get added.`);else if(empty)toast(`${s(empty,'file')} came in empty and didn't get added. Try adding ${empty===1?'it':'them'} again.`);
   draw();save();pump()}
 async function drop(slot,u){u.gone=true;files[slot]=files[slot].filter(x=>x!==u);if(u.url)URL.revokeObjectURL(u.url);u.li=null;draw();
   if(u.done||!u.file){const r=await api.remove({order,slot,name:u.name});if(!r.ok&&r.status!==404)toast(r.error||"That didn't go through.")}}
@@ -215,7 +222,7 @@ function row(slot,u){   // rows are kept, not rebuilt, so previews don't flicker
     else pic=el('span',{class:'pic',text:ext});
     u.t=el('span');u.b=el('i');u.li=el('li',{title:u.name},pic,el('div',{class:'txt'},el('b',{text:u.name}),u.t),el('button',{class:'x',type:'button','aria-label':'Remove '+u.name,text:'×',onclick:()=>drop(slot,u)}),u.b)}
   const p=u.done||!u.file?100:Math.round(u.sent/u.size*100);
-  u.t.textContent=u.error||(p===100?size(u.size):p?`${p}% of ${size(u.size)}`:'Waiting to upload');u.li.classList.toggle('err',!!u.error);
+  u.t.textContent=u.error||(u.wait&&!u.done?'Reconnecting…':p===100?size(u.size):p?`${p}% of ${size(u.size)}`:'Waiting to upload');u.li.classList.toggle('err',!!u.error);
   u.b.style.width=p+'%';u.b.hidden=p===100||!!u.error;return u.li}
 
 const left=()=>state.ai?state.ai.left:{reel:0,long:0};
@@ -231,20 +238,23 @@ function drawKinds(){const l=left();
   const max=Math.min(10,l.reel||0);reels=Math.min(reels,max);$('reelStep').hidden=kind!=='long'||!max;
   $('reelStep').replaceChildren(el('span',{text:'Reels to cut from it'}),el('button',{type:'button','aria-label':'One fewer reel',text:'−',onclick:()=>{reels=Math.max(0,reels-1);drawKinds();draw();save()}}),el('b',{text:String(reels),'aria-live':'polite'}),el('button',{type:'button','aria-label':'One more reel',text:'+',onclick:()=>{reels=Math.min(max,reels+1);drawKinds();draw();save()}}));
   $('left').replaceChildren(...(state.ai?[el('b',{text:`${s(l.reel||0,'reel')}, ${s(l.long||0,'long video')}`}),' left',(state.ai.buy||{}).reel?el('button',{type:'button',class:'getMore',text:'Get more',onclick:showPacks}):null].filter(Boolean):[]))}
-function image(v,k){const i=el('img',{class:'im',src:api.thumb(v.id,k),alt:'',loading:'lazy',referrerpolicy:'no-referrer'});const fall=()=>{const f=api.thumb2&&api.thumb2(v.id);if(f&&i.src!==f)i.src=f};i.onerror=fall;i.onload=()=>{if(i.naturalWidth<=120)fall()};return i}
+function image(v,k){const i=el('img',{class:k==='reel'?'im':'im wide',src:api.thumb(v.id,k),alt:'',loading:'lazy',referrerpolicy:'no-referrer'});const fall=()=>{const f=api.thumb2&&api.thumb2(v.id);if(f&&i.src!==f)i.src=f};i.onerror=fall;i.onload=()=>{if(i.naturalWidth<=120)fall()};return i}
+const abouts={},ytId=l=>{try{const u=new URL(l),h=u.hostname.replace(/^www\./,''),v=h==='youtu.be'?u.pathname.split('/')[1]:/(^|\.)youtube\.com$/.test(h)?((u.pathname.match(/^\/(?:shorts|embed|live)\/([^/]+)/)||[])[1]||u.searchParams.get('v')):'';return/^[\w-]{11}$/.test(v||'')?v:''}catch(e){return''}};
+async function lookUp(id,link){if(abouts[id]||!api.about)return;abouts[id]={};try{const r=await api.about(link);if(r.ok&&r.found)abouts[id]={title:r.title,found:true}}catch(e){}draw()}
 function draw(){
   for(const slot of SLOTS){const want=files[slot].map(u=>row(slot,u)),list=$('list'+cap(slot));if(want.length!==list.children.length||want.some((w,i)=>w!==list.children[i]))list.replaceChildren(...want)}
-  const F=good('footage'),has=files.footage.length>0;$('dropFootage').classList.toggle('has',has);$('dropFootage').querySelector('b').textContent=has?'Add another clip':'Drop your clips here';
-  const link=$('link').value.trim(),nRef=good('refs').length,box=$('openFind'),has2=!!(picked||link||nRef),key=JSON.stringify([picked&&picked.id,link,nRef]);
+  const F=good('footage'),has=files.footage.length>0;$('dropFootage').classList.toggle('has',has);$('dropFootage').querySelector('b').textContent=missing?`Add the ${s(missing,'file')} that didn't finish`:has?'Add another clip':'Drop your clips here';
+  const link=$('link').value.trim(),nRef=good('refs').length,yt=picked?'':ytId(link),box=$('openFind'),has2=!!(picked||link||nRef),key=JSON.stringify([picked&&picked.id,link,nRef,abouts[yt]]);if(yt)lookUp(yt,link);
+  const shown=picked||(yt&&(abouts[yt]||{}).found!==false?{id:yt,title:(abouts[yt]||{}).title||'Your YouTube video',kind:/shorts/.test(link)?'reel':'long'}:null);
   $('styleTip').hidden=!((picked||link)&&!nRef);$('doneFind').hidden=!(link||nRef);
-  if(box.dataset.k!==key){box.dataset.k=key;box.classList.toggle('got',!!picked);const more=nRef?`${s(nRef,'file')} added`:'Tap to add screenshots for a closer match';
-    box.replaceChildren(...(picked?[image(picked,picked.kind),el('b',{text:picked.title}),el('span',{text:more}),el('em',{text:'Change'})]
+  if(box.dataset.k!==key){box.dataset.k=key;box.classList.toggle('got',!!shown);const more=nRef?`${s(nRef,'file')} added`:'Tap to add screenshots for a closer match';
+    box.replaceChildren(...(shown?[image(shown,shown.kind),el('b',{text:shown.title}),el('span',{text:more}),el('em',{text:'Change'})]
       :has2?[el('b',{text:'Style added'}),el('span',{text:link?(nRef?'Your link and '+s(nRef,'file'):more):more}),el('em',{text:'Change'})]
       :[el('b',{text:'Style'}),el('span',{text:"Match what's working in your niche"}),el('em',{text:'Find one'})]))}
   const up=SLOTS.flatMap(good).filter(u=>u.file&&!u.done),lack=lacking();
   let label='Edit my video',off=false;
   if(sending){label='Sending…';off=true}else if(lack){label='Get more edits'}else if(!F.length){label='Add your clips first';off=true}
-  else if(up.length){const a=up.reduce((x,u)=>x+u.size,0),b=up.reduce((x,u)=>x+u.sent,0);label=`Uploading ${Math.floor(b/a*100)}%`;off=true}
+  else if(up.length){const all=SLOTS.flatMap(good).filter(u=>u.file),a=all.reduce((x,u)=>x+u.size,0),b=all.reduce((x,u)=>x+(u.done?u.size:u.sent),0);label=`Uploading ${Math.floor(b/a*100)}%`;off=true}
   document.querySelectorAll('[data-go]').forEach(b=>{b.textContent=label;b.disabled=off});
   $('goNote').textContent=lack||(up.length?'Keep this page open while it uploads.':`Uses ${kind==='long'?'1 long video edit'+(reels?` and ${s(reels,'reel edit')}`:''):'1 reel edit'}. Nothing starts until you press Edit.`)}
 async function go(){
@@ -253,7 +263,7 @@ async function go(){
   try{r=await api.submit({order,kind,reels,note:$('note').value,link:$('link').value})}catch(e){r={error:"That didn't go through. Check your internet and press it again."}}
   sending=false;if(!r.submitted){toast(r.error||"That didn't go through. Please try again.");draw();return}
   $('sentText').textContent=`${kind==='long'?'Your long video':'Your reel'} is in line. A person checks it before you get it, usually within 24 hours. You can close this page.`;
-  SLOTS.forEach(k=>files[k].forEach(u=>u.url&&URL.revokeObjectURL(u.url)));blank();$('note').value='';$('link').value='';try{localStorage.removeItem(KEY)}catch(e){}
+  SLOTS.forEach(k=>files[k].forEach(u=>u.url&&URL.revokeObjectURL(u.url)));blank();missing=0;$('note').value='';$('link').value='';try{localStorage.removeItem(KEY)}catch(e){}
   $('builder').hidden=true;$('sent').hidden=false;scrollTo(0,0);draw();load()}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=go);
 $('note').oninput=save;$('link').oninput=()=>{if(picked&&$('link').value!==picked.link)picked=null;draw();save()};
@@ -293,7 +303,8 @@ $('logout').onclick=async()=>{if(busy&&!await ask('Your clips are still uploadin
 $('pwForm').onsubmit=async e=>{e.preventDefault();const r=await api.password({old:$('pwOld').value,password:$('pwNew').value}).catch(()=>({}));if(!r.ok){toast(r.error||"That didn't go through. Please try again.");return}$('pwForm').reset();$('me').close();toast('Password changed. Other devices were logged out.')};
 async function load(){try{const r=await api.state();if(r.status===401){location.replace('/login');return}if(r.ok===false)return;state=r;$('acct').hidden=!r.email;$('meEmail').textContent=$('pwUser').value=r.email||'';if(!kind)kind=left().reel>0||!left().long?'reel':'long';drawKinds();draw();drawMine()}catch(e){}}
 async function start(){
-  try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&/^[a-f0-9]{32}$/.test(d.order)){const r=await api.draft(d.order);if(r.files&&!r.submitted){order=d.order;kind=d.kind||'';reels=d.reels||0;picked=d.picked||null;$('note').value=d.note||'';$('link').value=d.link||'';for(const k of SLOTS)files[k]=r.files[k].map(f=>({...f,done:true,slot:k}))}}}catch(e){}
+  try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&/^[a-f0-9]{32}$/.test(d.order)){const r=await api.draft(d.order);if(r.files&&!r.submitted){order=d.order;kind=d.kind||'';reels=d.reels||0;picked=d.picked||null;$('note').value=d.note||'';$('link').value=d.link||'';for(const k of SLOTS)files[k]=r.files[k].map(f=>({...f,done:true,slot:k}));
+    const lost=missing=(d.waiting||[]).length;if(lost)setTimeout(()=>toast(`${s(lost,'file')} didn't finish uploading before this page closed. Please add ${lost===1?'it':'them'} again.`),600)}}}catch(e){}
   await load();draw();setInterval(load,window.DEMO_API?2500:30000)}
 start();
 }

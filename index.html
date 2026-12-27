@@ -210,7 +210,7 @@ footer{display:flex;align-items:center;flex-wrap:wrap;gap:16px 40px;border-top:1
 const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // wall: each clip file holds the before (left half) and after (right half), so both sides always stay in sync
-const names=['talk','lake','reel','couch'], track=$('#track'), wall=$('#wall');
+const names=['productive','lake','lockin','reel','talk','couch'], track=$('#track'), wall=$('#wall');
 const vids=names.map((n,i)=>{const v=document.createElement('video');fetch(`clips/${n}.mp4`).then(r=>r.blob()).then(b=>{v.src=URL.createObjectURL(b);if(!still&&seen)v.play().catch(()=>{})}).catch(()=>{});v.still=new Image();v.still.src=`clips/${n}.jpg`;v.muted=v.loop=v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');v.setAttribute('muted','');v.style.cssText='position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none';wall.append(v);return v});
 // phones in low power mode wait for a touch before any video can play
 addEventListener('touchend',()=>{if(!still)vids.forEach(v=>v.paused&&seen&&v.play().catch(()=>{}))},{passive:true});

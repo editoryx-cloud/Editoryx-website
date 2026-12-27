@@ -27,11 +27,11 @@ nav a{text-decoration:none}header nav{align-items:center}nav .in{border:2px soli
 .btn:hover{transform:translateY(-2px)}.btn:active{transform:none}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
-.hero{height:100svh;min-height:640px;max-height:1100px;display:flex;flex-direction:column}
+.hero{min-height:min(100svh,1100px);padding-bottom:16px;display:flex;flex-direction:column}
 .say{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px 48px;padding-block:clamp(16px,3.5vh,44px) 68px}
-h1{font-weight:600;font-size:clamp(46px,7.4vw,118px);line-height:.94;letter-spacing:-.055em;text-wrap:balance}
+h1{font-weight:600;font-size:clamp(46px,min(7.4vw,13.5vh),118px);line-height:.94;letter-spacing:-.055em;text-wrap:balance}
 .go{max-width:330px}.go p{color:var(--soft);margin-bottom:18px;text-wrap:balance}
-.wall{position:relative;flex:1;min-height:0;touch-action:pan-y;cursor:grab;user-select:none}
+.wall{position:relative;flex:1;min-height:400px;touch-action:pan-y;cursor:grab;user-select:none}
 .wall:active{cursor:grabbing}
 .track{position:absolute;inset:0;overflow:hidden}
 .track canvas{position:absolute;top:0;left:0;border-radius:6px;will-change:transform;background:var(--line)}
@@ -113,9 +113,10 @@ footer{display:flex;align-items:center;flex-wrap:wrap;gap:16px 40px;border-top:1
 @media(max-width:760px){
  header nav a:not(.k){display:none}
  header{height:60px}
- .say{grid-template-columns:1fr;gap:18px;padding-block:14px 66px}
- h1{font-size:clamp(46px,14.4vw,64px)}
- .go{max-width:none}.go p{margin-bottom:14px;font-size:17px;max-width:34ch}
+ .say{grid-template-columns:1fr;gap:14px;padding-block:8px 62px}
+ .wall{min-height:335px}
+ h1{font-size:clamp(33px,10.1vw,56px);line-height:1}
+ .go{max-width:none}.go p{margin-bottom:12px;font-size:17px;max-width:34ch}
  .btn{padding:15px 22px}
  .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;gap:18px;padding-block:28px 100px}
  .cells{height:42px}.cells i{background-image:url(clips/strip7.jpg)}
@@ -218,7 +219,7 @@ vids.forEach(v=>{v.n=0;if(v.requestVideoFrameCallback){const f=()=>{v.n++;v.requ
 let tiles=[],W=0,step=0,off=0,vel=0,drag=null,seen=true;
 const HEAD=()=>wall.clientWidth*(innerWidth<760?.5:.6);
 function size(){
-  const H=wall.clientHeight; W=innerWidth<760?Math.min(innerWidth*.56,260):Math.max(230,Math.min(innerWidth*.205,380)); W=Math.max(W,H*9/16); step=W+(innerWidth<760?8:12);
+  const H=wall.clientHeight; W=H*9/16; /* the whole video always shows, so captions never get cut off */ step=W+(innerWidth<760?8:12);
   let n=names.length; while(n*step<wall.clientWidth+step*2)n+=names.length;
   if(tiles.length!==n){track.innerHTML='';tiles=Array.from({length:n},(_,i)=>{const c=document.createElement('canvas');c.width=360;c.height=640;track.append(c);return{c,x:c.getContext('2d',{alpha:false}),v:vids[i%names.length]}})}
   tiles.forEach(t=>{t.c.style.width=W+'px';t.c.style.height=W*16/9+'px'}); $('#ph').style.left=HEAD()+'px';

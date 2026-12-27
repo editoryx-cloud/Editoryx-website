@@ -348,5 +348,10 @@ document.querySelectorAll('.pay').forEach(function (a) {
 });
 </script>
 <script>document.querySelectorAll('.sample video').forEach(v=>v.addEventListener('click',()=>{document.querySelectorAll('.sample video').forEach(o=>{if(o!==v)o.muted=true});v.muted=!v.muted;if(v.paused)v.play();}));</script>
+<script>
+// iPhones can't play clips straight from this host, so load the whole file when one is stuck
+window.vo=new IntersectionObserver((e,o)=>e.forEach(x=>{if(!x.isIntersecting)return;const v=x.target;o.unobserve(v);setTimeout(()=>{if(v.readyState>1||!v.getAttribute('src'))return;fetch(v.getAttribute('src')).then(r=>r.blob()).then(b=>{v.src=URL.createObjectURL(b);v.muted=true;v.play().catch(()=>{})}).catch(()=>{})},900)}),{rootMargin:'300px'});
+document.querySelectorAll('video').forEach(v=>window.vo.observe(v));
+</script>
 </body>
 </html>

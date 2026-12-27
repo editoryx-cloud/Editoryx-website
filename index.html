@@ -45,7 +45,7 @@ h1{font-weight:600;font-size:clamp(46px,7.4vw,118px);line-height:.94;letter-spac
 .steps{align-self:center;list-style:none;padding:0}
 .steps li{font-weight:600;font-size:clamp(27px,3.1vw,46px);line-height:1.06;letter-spacing:-.04em;padding:11px 0;color:var(--ink);opacity:.2;text-wrap:balance}
 .stage{display:grid;place-items:center;min-height:0;min-width:0}
-.clip{position:relative;overflow:hidden;border-radius:8px;background:#222;container-type:inline-size}
+.clip{position:relative;overflow:hidden;border-radius:8px;background:#222 url(clips/raw_demo.jpg) 60% 50%/cover;container-type:inline-size}
 .clip video{width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform-origin:50% 38%;display:block}
 .cap{position:absolute;left:6%;right:6%;bottom:24%;text-align:center;color:#fff;font-weight:700;font-size:8.6cqw;line-height:1.12;letter-spacing:-.02em;text-shadow:0 1px 3px #000c,0 0 14px #0007;opacity:0;text-wrap:balance}
 .cap mark{background:var(--pop);color:var(--pop-ink);text-shadow:none;padding:0 .18em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -145,7 +145,7 @@ footer{display:flex;align-items:center;flex-wrap:wrap;gap:16px 40px;border-top:1
       <li>We frame you for phones.</li>
       <li>We add captions that match your voice.</li>
     </ol>
-    <div class="stage" id="stage"><div class="clip" id="clip"><video id="vid" muted playsinline preload="auto"></video><div class="cap" id="cap"></div></div></div>
+    <div class="stage" id="stage"><div class="clip" id="clip"><video id="vid" muted playsinline preload="auto" poster="clips/raw_demo.jpg"></video><div class="cap" id="cap"></div></div></div>
     <div class="line" id="line"><span class="time" id="time"></span><div class="cells" id="cells"></div><div class="head" id="ph2"></div></div>
   </div>
 </section>
@@ -161,7 +161,7 @@ footer{display:flex;align-items:center;flex-wrap:wrap;gap:16px 40px;border-top:1
 <section class="ai pad" id="ai">
   <div class="trial">
     <h2>Try one reel first.</h2>
-    <div><p><strong>$10</strong> for your first reel. No subscription, and one free round of changes.</p><a class="btn neon" href="https://buy.stripe.com/eVqeV6fn011D8gn9iP2Nq0T">Edit my first reel</a></div>
+    <div><p><strong>$10</strong> for your first reel. No subscription, and one free round of changes. You’ll make your account right after you pay.</p><a class="btn neon" href="https://buy.stripe.com/eVqeV6fn011D8gn9iP2Nq0T">Edit my first reel</a></div>
   </div>
   <h3 class="sub">Need more than one?</h3>
   <ul class="packs">
@@ -210,7 +210,7 @@ const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion:
 
 // wall: each clip file holds the before (left half) and after (right half), so both sides always stay in sync
 const names=['talk','lake','reel','couch'], track=$('#track'), wall=$('#wall');
-const vids=names.map((n,i)=>{const v=document.createElement('video');v.src=`clips/${n}.mp4`;v.still=new Image();v.still.src=`clips/${n}.jpg`;v.muted=v.loop=v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');v.setAttribute('muted','');v.style.cssText='position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none';wall.append(v);if(!still)v.play().catch(()=>{});return v});
+const vids=names.map((n,i)=>{const v=document.createElement('video');fetch(`clips/${n}.mp4`).then(r=>r.blob()).then(b=>{v.src=URL.createObjectURL(b);if(!still&&seen)v.play().catch(()=>{})}).catch(()=>{});v.still=new Image();v.still.src=`clips/${n}.jpg`;v.muted=v.loop=v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');v.setAttribute('muted','');v.style.cssText='position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none';wall.append(v);return v});
 // phones in low power mode wait for a touch before any video can play
 addEventListener('touchend',()=>{if(!still)vids.forEach(v=>v.paused&&seen&&v.play().catch(()=>{}))},{passive:true});
 // count new video frames, so a clip is only redrawn when its picture changed
@@ -245,7 +245,10 @@ const DUR=14,KEEP=[[.3,1],[1.45,2.8],[2.95,3.7],[4.28,5.8],[6.7,7.35],[8.2,9.5],
 const segs=[];{let t=0;KEEP.forEach(([a,b],i)=>{if(a>t)segs.push({a:t,b:a,dead:1});segs.push({a,b,k:i});t=b});segs.push({a:t,b:DUR,dead:1})}
 segs.forEach(s=>{const d=s.b-s.a;s.el=document.createElement('i');s.w=d/DUR*100+'%';s.el.style.cssText=`width:${s.w};background-size:${DUR/d*100}% 100%;background-position:${s.a/(DUR-d)*100}% 0`;cells.append(s.el)});
 const caps=[[.3,1.05,'No pressure.'],[1.45,2.25,'<mark>Zero</mark> pressure.'],[2.25,2.8,'None at all.'],[2.95,3.75,'This is serious.'],[4.28,5.85,'We mean <mark>business.</mark>'],[6.7,9.55,'Today we face'],[10.1,10.95,'the <mark>challenges</mark>'],[10.95,13.35,'that none of you have to face.']];
-const loadDemo=()=>{if(loadDemo.on)return;loadDemo.on=1;fetch("clips/raw_demo.mp4").then(r=>r.blob()).then(b=>vid.src=URL.createObjectURL(b))};
+const loadDemo=()=>{if(loadDemo.on)return;loadDemo.on=1;fetch("clips/raw_demo.mp4").then(r=>r.blob()).then(b=>{vid.src=URL.createObjectURL(b);vid.muted=true;playDemo()}).catch(()=>{loadDemo.on=0})};
+// iPhones load nothing until play() is called, so never wait for the video to be ready first
+let asked=0;const playDemo=()=>{const n=performance.now();if(still||!vid.src||!vid.paused||n-asked<400)return;asked=n;vid.play().catch(()=>{})};
+addEventListener('touchend',()=>{loadDemo();const d=$('#demo').getBoundingClientRect();if(d.top<innerHeight&&d.bottom>0){asked=0;playDemo()}},{passive:true});
 addEventListener("scroll",loadDemo,{once:true,passive:true});addEventListener("load",()=>setTimeout(loadDemo,1500));
 const clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,k)=>a+(b-a)*k,li=[...$('#steps').children];
 let pos=0,box=[1,1],was='';
@@ -265,9 +268,9 @@ function demoFrame(dt){
   const goal=clamp(-d.top/(d.height-innerHeight)*1.12)*3;
   pos=still?goal:pos+(goal-pos)*(1-Math.exp(-dt*16)); if(Math.abs(goal-pos)<.002)pos=goal;
   const key=pos.toFixed(3); if(key!==was){draw(pos);was=key}
-  if(vid.paused&&!still&&vid.readyState>1)vid.play().catch(()=>{});
+  loadDemo();playDemo();
   const t=Math.min(DUR-.01,vid.currentTime),i=segs.findIndex(g=>t<g.b),g=segs[i],skip=pos>.5;
-  if(!vid.seeking&&(vid.ended||t>DUR-.08||(skip&&g.dead)))vid.currentTime=t>DUR-.08||i===segs.length-1?(skip?.3:0):g.b+.01;
+  if(vid.readyState>0&&!vid.seeking&&(vid.ended||t>DUR-.08||(skip&&g.dead)))vid.currentTime=t>DUR-.08||i===segs.length-1?(skip?.3:0):g.b+.01;
   vid.style.transform=pos>1.6&&g.k%2?'scale(1.12)':'none';
   $('#ph2').style.transform=`translateX(${g.el.offsetLeft+g.el.offsetWidth*(t-g.a)/(g.b-g.a)}px)`;
   const k=caps.find(c=>t>=c[0]&&t<c[1]); cap.style.opacity=k?clamp((pos-2)*2):0; if(k&&cap.dataset.k!==k[2]){cap.innerHTML=k[2];cap.dataset.k=k[2]}

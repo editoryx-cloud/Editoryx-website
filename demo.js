@@ -1,3 +1,4 @@
+let tryEdit='clips/try-edit.mp4';fetch(tryEdit).then(r=>r.blob()).then(b=>tryEdit=URL.createObjectURL(b)).catch(()=>{});   // iPhones need the whole file
 // Practice mode for the edit page: same page customers use, but nothing uploads, sends or charges.
 {
 const wait=ms=>new Promise(r=>setTimeout(r,ms)), T=[
@@ -15,7 +16,7 @@ window.DEMO_API={
  find:async(q,k)=>{await wait(900);return{note:`Samples for the practice page. The real one searches YouTube for "${q}" and shows what's working right now.`,videos:T.map(([id,title,channel,views,times])=>({id,title,channel,views,times}))}},
  approve:async n=>{find(n).approved='now';return{approved_at:'now'}}, changes:async n=>{find(n).changes='now';return{changes_requested_at:'now'}},
  logout:async()=>({ok:true,to:'index.html'}), password:async()=>({ok:true}),
- file:p=>p?'clips/try-edit.mp4':'', thumb:id=>`clips/try-${id}.jpg`, watch:()=>''};
+ file:p=>p?tryEdit:'', thumb:id=>`clips/try-${id}.jpg`, watch:()=>''};
 addEventListener('DOMContentLoaded',()=>{
  const h=document.getElementById('hello');h.hidden=false;h.innerHTML='<p><b>Practice version.</b> Nothing is sent or charged.</p><a class="btn" href="index.html#ai">Get a real edit</a>';
  const g=document.getElementById('logo');g.outerHTML='<a class="logo" href="index.html" style="color:inherit;text-decoration:none">Editoryx</a>';

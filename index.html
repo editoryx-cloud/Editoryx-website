@@ -1,1020 +1,299 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Editoryx — AI Video Editing + Human Editors | Reels &amp; Long Form</title>
-<meta name="author" content="Editoryx">
-<meta name="description" content="Editoryx AI edits your reels, shorts and long videos for you: cuts, captions, zooms and clean sound, back within 24 hours from $15. Prefer a person? Human editing plans from $25/video.">
-<meta name="keywords" content="video editing agency, reel editing service, content creator editing, outsource video editing, subscription video editing, short form video editor, YouTube video editing, Instagram reels editing, TikTok editing service, affordable video editing">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0A0A0A">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editoryx: your videos, edited by tomorrow</title>
+<meta name="description" content="Upload a clip. Editoryx AI cuts it, captions it and sends it back within 24 hours. Prefer a person? Monthly human editing plans too.">
 <link rel="canonical" href="https://editoryx.co">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://editoryx.co">
-<meta property="og:title" content="Editoryx AI — Upload raw. Post ready.">
-<meta property="og:description" content="Editoryx AI edits your videos for you, from $15 a reel. Prefer a person? Human editing plans from $25/video.">
-<meta property="og:image" content="https://editoryx.co/og-image.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Editoryx AI — Upload raw. Post ready.">
-<meta name="twitter:description" content="Professional video editing for content creators and businesses. Plans from $25/video.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website"><meta property="og:url" content="https://editoryx.co">
+<meta property="og:title" content="Your videos, edited by tomorrow."><meta property="og:description" content="Upload a clip. Editoryx AI cuts it, captions it and sends it back within 24 hours.">
+<meta property="og:image" content="https://editoryx.co/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0A0A0A;
-    --band: #111111;
-    --card: #1A1A1A;
-    --text: #F0F0F0;
-    --muted: #858585;
-    --line: #222222;
-    --line-strong: #353535;
-    --accent: #ECFE6A;
-    --accent-ink: #0A0A0A;
-    --display: "Syne", "Arial Black", Arial, sans-serif;
-    --body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
-    --header-h: 72px;
-  }
+:root{--bg:#fff;--ink:#0c0d0a;--soft:#61645b;--line:#dfe1d8;--pop:#dcff3c;--pop-ink:#0c0d0a;--btn:#0c0d0a;--btn-ink:#dcff3c;--head:#0c0d0a;--cut:#0c0d0a}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg)}
+body{font:400 18px/1.45 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip;transition:background .3s;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.pad{padding-inline:clamp(20px,4vw,64px)}
+header{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-weight:700;font-size:23px;letter-spacing:-.04em;text-decoration:none}
+nav{display:flex;gap:28px;font-size:16px;font-weight:500}
+nav a{text-decoration:none}header nav{align-items:center}nav .in{border:2px solid var(--ink);border-radius:9px;padding:7px 14px;font-weight:600}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-block;background:var(--btn);color:var(--btn-ink);font-weight:600;font-size:18px;text-decoration:none;padding:17px 26px;border-radius:10px;white-space:nowrap;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
-  *, *::before, *::after { box-sizing: border-box; }
-  html { color-scheme: dark; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--body);
-    font-size: 1rem;
-    line-height: 1.6;
-  }
-  h1, h2, h3, p, ol, ul, fieldset, legend { margin: 0; padding: 0; }
-  ol, ul { list-style: none; }
-  fieldset { border: 0; min-width: 0; }
-  a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  section[id] { scroll-margin-top: var(--header-h); }
+.hero{height:100svh;min-height:640px;max-height:1100px;display:flex;flex-direction:column}
+.say{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px 48px;padding-block:clamp(16px,3.5vh,44px) 68px}
+h1{font-weight:600;font-size:clamp(46px,7.4vw,118px);line-height:.94;letter-spacing:-.055em;text-wrap:balance}
+.go{max-width:330px}.go p{color:var(--soft);margin-bottom:18px;text-wrap:balance}
+.wall{position:relative;flex:1;min-height:0;touch-action:pan-y;cursor:grab;user-select:none}
+.wall:active{cursor:grabbing}
+.track{position:absolute;inset:0;overflow:hidden}
+.track canvas{position:absolute;top:0;left:0;border-radius:6px;will-change:transform;background:var(--line)}
+.head{position:absolute;top:-14px;bottom:0;width:3px;margin-left:-1.5px;background:var(--head);pointer-events:none}
+.head:before{content:"";position:absolute;top:-4px;left:50%;width:22px;height:20px;transform:translateX(-50%);background:var(--head);clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%)}
+.tag{position:absolute;top:-34px;font-size:15px;font-weight:600;white-space:nowrap;line-height:1}
+.tag.a{right:20px}.tag.b{left:20px;color:var(--soft)}
 
-  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 clamp(24px, 5vw, 48px); }
-  .accent { color: var(--accent); }
+.demo{height:230vh;position:relative;margin-top:clamp(60px,12vh,130px)}
+.pin{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(260px,5fr) 8fr;grid-template-rows:1fr auto;gap:28px 5vw;padding-block:clamp(24px,6vh,64px) 72px}
+.steps{align-self:center;list-style:none;padding:0}
+.steps li{font-weight:600;font-size:clamp(27px,3.1vw,46px);line-height:1.06;letter-spacing:-.04em;padding:11px 0;color:var(--ink);opacity:.2;text-wrap:balance}
+.stage{display:grid;place-items:center;min-height:0;min-width:0}
+.clip{position:relative;overflow:hidden;border-radius:8px;background:#222;container-type:inline-size}
+.clip video{width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform-origin:50% 38%;display:block}
+.cap{position:absolute;left:6%;right:6%;bottom:24%;text-align:center;color:#fff;font-weight:700;font-size:8.6cqw;line-height:1.12;letter-spacing:-.02em;text-shadow:0 1px 3px #000c,0 0 14px #0007;opacity:0;text-wrap:balance}
+.cap mark{background:var(--pop);color:var(--pop-ink);text-shadow:none;padding:0 .18em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.line{grid-column:1/-1;position:relative}
+.cells{display:flex;height:clamp(44px,8vh,72px)}
+.cells i{flex:none;height:100%;background:url(clips/strip.jpg) no-repeat;}
+.cells i.kept{box-shadow:inset 2px 0 0 var(--bg)}
+.line .head{top:-10px;height:calc(100% + 10px);bottom:auto;left:0}
+.time{position:absolute;left:0;top:calc(100% + 10px);font-weight:600;font-size:16px;font-variant-numeric:tabular-nums}
 
-  /* Buttons */
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 0.6em;
-    padding: 16px 26px;
-    border: 1px solid transparent; border-radius: 2px;
-    font-family: var(--display); font-weight: 700; font-size: 0.8rem; line-height: 1.2;
-    letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
-    cursor: pointer; transition: background-color 0.15s, border-color 0.15s, color 0.15s;
-  }
-  .btn-accent { background: var(--accent); color: var(--accent-ink); }
-  .btn-accent:hover { background: #F6FFB0; }
-  .btn-ghost { border-color: var(--line-strong); color: var(--text); background: transparent; }
-  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.yours{display:grid;grid-template-columns:minmax(260px,5fr) 8fr;gap:32px 5vw;align-items:center;padding-block:clamp(70px,13vh,150px) clamp(20px,4vh,50px)}
+.yours p{font-size:20px;color:var(--soft);margin-top:18px;max-width:36ch}.yours .btn{margin-top:28px}
+.shot{display:block;background:var(--pop);border-radius:16px;padding:clamp(14px,2.4vw,36px) 0 0 clamp(14px,2.4vw,36px);overflow:hidden}.shot img{display:block;width:100%;height:auto;border-radius:12px 0 0 0;box-shadow:0 0 0 1px var(--ink)}
+@media(max-width:760px){.yours{grid-template-columns:1fr}}
+.end{padding-block:clamp(90px,18vh,190px)}
+.end h2{max-width:12ch;margin-bottom:34px}
 
-  /* Header */
-  .site-header {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(10, 10, 10, 0.88);
-    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
-  }
-  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--header-h); }
-  .logo {
-    font-family: var(--display); font-weight: 800; font-size: 1.45rem; line-height: 1;
-    letter-spacing: -0.02em; text-decoration: none; color: var(--text);
-  }
-  .site-nav { display: flex; align-items: center; gap: 10px; }
-  .site-nav .btn { padding: 13px 18px; font-size: 0.72rem; }
 
-  /* Hero */
-  .hero { position: relative; overflow: hidden; padding: clamp(40px, 7vw, 88px) 0 clamp(56px, 8vw, 96px); }
-  .hero .wrap { position: relative; z-index: 1; }
-  .hero-ghost {
-    position: absolute; z-index: 0; right: 3%; top: 46%;
-    font-family: var(--display); font-weight: 800; font-size: clamp(5.5rem, 24vw, 19rem); line-height: 0.8;
-    letter-spacing: -0.02em; color: transparent; -webkit-text-stroke: 1px #181818;
-    pointer-events: none; user-select: none;
-  }
-  .tag {
-    display: inline-flex; align-items: center; gap: 12px;
-    padding: 7px 18px;
-    background: #141414; border: 1px solid var(--line); border-radius: 999px;
-    font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
-  }
-  .tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-  .hero h1 {
-    margin-top: clamp(24px, 4vw, 36px);
-    font-family: var(--display); font-weight: 800;
-    font-size: clamp(2.5rem, 11.6vw, 6.75rem); line-height: 1.02; letter-spacing: -0.02em;
-  }
-  .hero h1 span { display: block; }
-  .hero-lede {
-    max-width: 30em; margin-top: clamp(22px, 3vw, 32px);
-    color: var(--muted); font-weight: 300; font-size: clamp(1.0625rem, 1.6vw, 1.25rem); line-height: 1.65;
-  }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(28px, 4vw, 40px); }
-  .stats {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px;
-    margin-top: clamp(52px, 8vw, 80px); padding-top: clamp(40px, 6vw, 56px);
-    border-top: 1px solid var(--line);
-  }
-  .stat-num { font-family: var(--display); font-weight: 800; font-size: clamp(2.1rem, 6vw, 3rem); line-height: 1; letter-spacing: -0.02em; color: var(--accent); }
-  .stat-label { margin-top: 12px; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
 
-  /* Ticker */
-  .ticker { overflow: hidden; background: var(--band); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 17px 0; }
-  .ticker-track { display: flex; width: max-content; animation: ticker 36s linear infinite; }
-  .ticker-group { display: flex; flex: none; }
-  .ticker-group span {
-    display: flex; align-items: center; padding-left: 28px;
-    font-family: var(--display); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--muted); white-space: nowrap;
-  }
-  .ticker-group span::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); margin-left: 28px; }
-  @keyframes ticker { to { transform: translateX(-50%); } }
+h2{font-weight:600;font-size:clamp(40px,6vw,92px);line-height:.98;letter-spacing:-.05em;text-wrap:balance}
+html{scroll-behavior:smooth}
+.ai{padding-top:clamp(50px,10vh,110px);scroll-margin-top:-20px}
+.trial{background:var(--ink);color:#fff;border-radius:16px;padding:clamp(28px,4.5vw,72px);display:grid;grid-template-columns:1.25fr 1fr;gap:28px 5vw;align-items:end}
+.trial p{font-size:20px;color:#d3d5cc;margin-bottom:22px;max-width:32ch}.trial strong{color:#fff}
+.btn.neon{background:var(--pop);color:var(--ink)}
+.sub{font-weight:600;font-size:clamp(26px,2.6vw,38px);letter-spacing:-.035em;margin:clamp(56px,9vh,96px) 0 14px}
+.packs{list-style:none;padding:0;border-bottom:1px solid var(--line)}
+.packs a{display:grid;grid-template-columns:1.1fr 1.5fr .6fr 9.5em;gap:20px;align-items:center;padding:22px 0;border-top:1px solid var(--line);text-decoration:none;transition:padding .2s,background .2s}
+.packs b{font-size:clamp(23px,2.1vw,31px);font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.packs span{color:var(--soft)}.packs strong{font-weight:600;font-size:21px}
+.packs em{font-style:normal;font-weight:600;text-align:center;border:2px solid var(--ink);border-radius:9px;padding:10px 8px;font-size:16px}
+@media(hover:hover){.packs a:hover{background:var(--pop);padding-inline:20px}.packs a:hover span{color:var(--ink)}.packs a:hover em{background:var(--ink);color:var(--pop)}}
 
-  /* Sections */
-  .section { padding: clamp(72px, 10vw, 128px) 0; }
-  .band { background: var(--band); }
-  .eyebrow {
-    display: flex; align-items: center; gap: 14px;
-    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent);
-  }
-  .eyebrow::before { content: ""; flex: none; width: 24px; height: 1px; background: var(--accent); }
-  .section h2 {
-    margin-top: 18px;
-    font-family: var(--display); font-weight: 800;
-    font-size: clamp(1.9rem, 5.4vw, 3.5rem); line-height: 1.04; letter-spacing: -0.02em;
-  }
-  .lede { max-width: 36em; margin-top: 18px; color: var(--muted); font-weight: 300; font-size: 1.0625rem; line-height: 1.7; }
+.human{background:var(--pop);margin-top:clamp(80px,14vh,150px);padding-block:clamp(64px,11vh,130px)}
+.intro{display:grid;grid-template-columns:1.25fr 1fr;gap:20px 5vw;align-items:end;margin-bottom:clamp(36px,6vh,64px)}.intro p{font-size:20px;max-width:36ch}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:34px 5vw}
+fieldset{border:0;padding:0;min-width:0}legend{font-weight:600;font-size:20px;letter-spacing:-.02em;padding:0;margin-bottom:12px}
+.opts{display:grid;gap:8px}.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts label{position:relative;cursor:pointer}.opts input{position:absolute;opacity:0;inset:0}
+.opts span{display:block;height:100%;border:2px solid var(--ink);border-radius:10px;padding:14px 15px;transition:background .15s,color .15s}
+.opts b{display:block;font-weight:600;font-size:19px}.opts small{font-size:15px;line-height:1.3;display:block;margin-top:2px}
+.opts input:checked+span{background:var(--ink);color:#fff}.opts input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.count{display:flex;gap:8px}.count button,.count input{height:64px;border:2px solid var(--ink);border-radius:10px;background:none;color:var(--ink);font:600 28px "Instrument Sans",sans-serif}
+.count button{width:64px;cursor:pointer}.count button:active{background:var(--ink);color:var(--pop)}.count input{width:110px;text-align:center;font-variant-numeric:tabular-nums}
+.quote{display:grid;grid-template-columns:1fr auto;gap:10px 20px;align-items:end}.quote strong{font-weight:600;font-size:clamp(52px,6vw,88px);letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
+.quote p span{font-weight:500;margin-left:.35em}.quote small{grid-column:1/-1;font-size:16px}
+.alt{margin-top:44px}.alt a{font-weight:600;text-underline-offset:4px}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:20px}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-weight:500;font-size:1.25em;line-height:1}details[open]>summary:after{content:"\2212"}
+.onb{margin-top:22px;border-top:2px solid var(--ink);padding-top:18px}
+.onb form{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;margin-top:20px;max-width:900px}.onb label{font-weight:600;font-size:16px;display:grid;gap:6px;align-content:start}
+.onb input,.onb textarea{font:400 17px "Instrument Sans",sans-serif;padding:13px;border:2px solid var(--ink);border-radius:9px;background:#fff;color:var(--ink);width:100%}.onb .btn{border:0;cursor:pointer;justify-self:start}
+.qs{display:grid;grid-template-columns:1fr 1.5fr;gap:30px 5vw;padding-top:clamp(80px,14vh,150px)}
+.qs details{border-top:1px solid var(--line);padding:20px 0}.qs details:last-child{border-bottom:1px solid var(--line)}.qs summary{font-size:22px;letter-spacing:-.025em}.qs p{color:var(--soft);margin-top:10px;max-width:60ch}
+footer{display:flex;align-items:center;flex-wrap:wrap;gap:16px 40px;border-top:1px solid var(--line);padding-block:30px}footer p{color:var(--soft);font-size:16px;margin-left:auto}footer nav{flex-wrap:wrap}
 
-  /* Process */
-  .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; margin-top: clamp(40px, 6vw, 64px); }
-  .step { background: var(--band); border-top: 2px solid var(--line); padding: clamp(24px, 3vw, 36px) clamp(18px, 2.6vw, 32px) clamp(30px, 4vw, 44px); }
-  .step { position: relative; }
-  .step::before {
-    content: ""; position: absolute; left: 0; top: -2px; width: 100%; height: 2px;
-    background: var(--accent); transform: scaleX(0); transform-origin: left;
-    transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  .step:first-child::before, .step:hover::before { transform: scaleX(1); }
-  .step-num { transition: color 0.3s; }
-  .step:hover .step-num { color: #4A4A4A; }
-  .step-num { font-family: var(--display); font-weight: 800; font-size: clamp(2.3rem, 6vw, 3.25rem); line-height: 1; letter-spacing: -0.02em; color: #2B2B2B; }
-  .step h3 { margin-top: 22px; font-family: var(--display); font-weight: 700; font-size: clamp(1rem, 1.7vw, 1.15rem); line-height: 1.25; }
-  .step p { margin-top: 12px; color: var(--muted); font-weight: 300; font-size: 0.95rem; line-height: 1.65; }
+@media(max-width:760px){
+ .trial,.intro,.plan,.qs{grid-template-columns:1fr}.trial{margin-inline:-8px}
+ .packs a{grid-template-columns:1fr auto;gap:4px 14px;padding:18px 0}.packs span{grid-column:1/-1;grid-row:2}.packs em{grid-column:1/-1;margin-top:10px}
+ .opts span{padding:12px 10px}.three b{font-size:17px}.three small{font-size:14px}
+ .quote{grid-template-columns:1fr}.quote .btn{text-align:center}.onb form{grid-template-columns:1fr}
+ footer nav a:not(.k){display:inline}footer p{margin:0}
+}
 
-  /* Shared bits */
-  .pill {
-    display: inline-block; padding: 7px 14px;
-    background: var(--accent); color: var(--accent-ink); border-radius: 999px;
-    font-family: var(--display); font-weight: 700; font-size: 0.66rem; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
-  }
-  .checks { display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--muted); font-weight: 300; }
-  .checks li::before { content: "✓"; margin-right: 0.45em; }
-
-  /* Trial */
-  .trial { margin-top: clamp(40px, 6vw, 56px); background: #141414; border: 1px solid var(--accent); border-radius: 2px; padding: clamp(26px, 4vw, 40px); }
-  .trial-note { margin-top: 16px; color: var(--muted); font-weight: 300; }
-  .trial-price { margin-top: 10px; font-family: var(--display); font-weight: 800; font-size: clamp(2.6rem, 9vw, 3.75rem); line-height: 1; letter-spacing: -0.02em; }
-  .trial-price small { font-family: var(--body); font-weight: 400; font-size: 1rem; letter-spacing: -0.02em; color: var(--muted); margin-left: 4px; }
-  .trial-desc { margin-top: 10px; color: var(--muted); font-weight: 300; }
-  .trial .btn { margin-top: 22px; }
-  .trial .checks { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
-
-  /* Plan builder */
-  .builder { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; margin-top: clamp(44px, 6vw, 64px); }
-  .group + .group { margin-top: 36px; }
-  .group legend { margin-bottom: 16px; }
-  .group-label {
-    display: flex; align-items: center; gap: 14px;
-    font-family: var(--display); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
-  }
-  .group-label::before { content: ""; flex: none; width: 24px; height: 1px; background: var(--accent); }
-  .group-label small { font-family: var(--body); font-weight: 400; font-size: 0.72rem; letter-spacing: 0.16em; color: var(--muted); }
-
-  .choices { display: grid; gap: 6px; }
-  .choices.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .choice {
-    position: relative; display: block; text-align: center;
-    padding: 22px 14px;
-    background: var(--card); border: 1px solid var(--line); border-radius: 2px;
-    cursor: pointer; transition: border-color 0.15s;
-  }
-  .choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  .choice:hover { border-color: var(--line-strong); }
-  .choice.is-on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-  .choice:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .choice-name { display: block; font-family: var(--display); font-weight: 800; font-size: 1.15rem; line-height: 1.15; letter-spacing: -0.01em; }
-  .choice-note { display: block; margin-top: 8px; color: var(--muted); font-weight: 300; font-size: 0.95rem; line-height: 1.35; }
-  .choice-rate { display: block; margin-top: 6px; color: var(--accent); font-size: 0.95rem; white-space: nowrap; }
-
-  .stepper { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .stepper button {
-    width: 54px; height: 54px; flex: none;
-    background: var(--card); border: 1px solid var(--line); border-radius: 2px;
-    font-family: var(--body); font-size: 1.5rem; line-height: 1; color: var(--text); cursor: pointer;
-  }
-  .stepper button:hover { border-color: var(--accent); color: var(--accent); }
-  .stepper input {
-    width: 6.5rem; height: 54px; text-align: center;
-    background: var(--card); border: 1px solid var(--line-strong); border-radius: 2px;
-    font-family: var(--display); font-weight: 800; font-size: 1.4rem; color: var(--text);
-    -moz-appearance: textfield; appearance: textfield;
-  }
-  .stepper input:focus { outline: none; border-color: var(--accent); }
-  .stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-  .stepper-unit { margin-left: 10px; color: var(--muted); font-weight: 300; }
-
-  .quote-card {
-    position: relative; container-type: inline-size;
-    background: var(--card); border: 1px solid var(--accent); border-radius: 2px;
-    padding: 46px clamp(20px, 4vw, 28px) 28px; text-align: center;
-  }
-  .quote-card .pill { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); }
-  .quote-price {
-    font-family: var(--display); font-weight: 800; line-height: 1; letter-spacing: -0.02em; white-space: nowrap;
-    font-size: 3rem;
-    font-size: min(3.5rem, calc(100cqi / var(--chars, 4) * 1.15));
-  }
-  .quote-count { margin-top: 14px; color: var(--muted); font-weight: 300; font-size: 1.1rem; }
-  .quote-rate { margin-top: 4px; color: var(--accent); font-size: 1.1rem; }
-  .quote-card .checks { justify-content: center; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
-  .quote-card .btn { width: 100%; margin-top: 24px; white-space: normal; }
-  .quote-note { margin-top: 14px; color: var(--muted); font-weight: 300; font-size: 0.95rem; line-height: 1.5; }
-  .quote-note strong { color: var(--text); font-weight: 700; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-  /* Contact */
-  .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 52px; }
-  .contact-points { display: grid; gap: 14px; margin-top: clamp(36px, 5vw, 52px); }
-  .contact-points li { display: flex; align-items: center; gap: 16px; color: var(--muted); font-weight: 300; }
-  .contact-points a { color: var(--muted); text-decoration: none; }
-  .contact-points a:hover { color: var(--text); }
-  .contact-points a.link { color: var(--accent); font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
-  .icon-box { flex: none; display: grid; place-items: center; width: 40px; height: 40px; background: #141414; border: 1px solid var(--line); border-radius: 2px; font-size: 1rem; }
-
-  .onboard { display: grid; gap: 22px; background: var(--band); border: 1px solid var(--line); border-radius: 2px; padding: clamp(26px, 4vw, 44px); }
-  .onboard h3 { font-family: var(--display); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
-  .row { display: grid; gap: 14px; }
-  .row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .field label, .field-label { display: block; margin-bottom: 9px; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
-  .field input, .field textarea, .plan-box {
-    width: 100%; padding: 14px 16px;
-    background: var(--card); border: 1px solid var(--line); border-radius: 2px;
-    font-family: var(--body); font-size: 1rem; font-weight: 400; line-height: 1.4; color: var(--text);
-  }
-  .field textarea { min-height: 96px; resize: vertical; }
-  .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
-  .field ::placeholder { color: #6C6C6C; opacity: 1; }
-  .plan-box { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
-  .plan-box .plan-quote { color: var(--accent); white-space: nowrap; }
-  .plan-change { display: inline-block; margin-top: 8px; color: var(--muted); font-size: 0.9rem; }
-  .plan-change:hover { color: var(--accent); }
-  .onboard .btn { width: 100%; padding: 20px 20px; font-size: 0.9rem; white-space: normal; }
-  .form-status { font-weight: 400; min-height: 1.5em; color: var(--text); }
-  .form-status.error { color: #FF8A7A; }
-  .form-status a { color: var(--accent); }
-
-  /* Footer */
-  .site-footer { border-top: 1px solid var(--line); padding: 36px 0; }
-  .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; }
-  .footer-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-  .footer-nav a { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
-  .footer-nav a:hover { color: var(--accent); }
-  .copyright { color: var(--muted); font-size: 0.85rem; font-weight: 300; }
-
-  @media (max-width: 440px) {
-    .site-header .logo { font-size: 1.2rem; }
-    .header-inner { gap: 8px; }
-    .site-nav { gap: 6px; }
-    .site-nav .btn { padding: 12px 9px; font-size: 0.6rem; letter-spacing: 0.06em; }
-    .hero-actions { gap: 10px; }
-    .hero-actions .btn { flex: 1 1 auto; padding: 16px 10px; font-size: 0.74rem; letter-spacing: 0.08em; }
-    .choices.two .choice-name { font-size: 1rem; }
-  }
-  @media (max-width: 374px) {
-    .site-nav .btn-ghost { display: none; }
-  }
-  @media (max-width: 619px) {
-    .choices.three .choice { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 14px; text-align: left; padding: 16px 18px; }
-    .choices.three .choice-name { grid-column: 1; font-size: 1.05rem; }
-    .choices.three .choice-note { grid-column: 1; margin-top: 4px; }
-    .choices.three .choice-rate { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
-  }
-  .ai-grid { display: grid; gap: 16px; margin-top: clamp(32px, 5vw, 48px); }
-  .ai-card { background: #141414; border: 1px solid var(--line); border-radius: 2px; padding: clamp(24px, 3.5vw, 32px); display: flex; flex-direction: column; }
-  .ai-card.featured { border-color: var(--accent); }
-  .ai-card h3 { margin: 14px 0 0; font-size: 1.15rem; }
-  .ai-card .pill { align-self: flex-start; }
-  .ai-card .trial-price { margin-top: 12px; white-space: nowrap; font-size: clamp(2.2rem, 4.6vw, 3rem); }
-  .ai-card .trial-desc { flex: 1; }
-  .ai-card .btn { margin-top: 22px; }
-  .ai-does { margin-top: clamp(28px, 4vw, 40px); padding-top: 22px; border-top: 1px solid var(--line); }
-  .ai-sub { margin-top: clamp(44px, 6vw, 64px); font-family: var(--display); font-weight: 800; font-size: clamp(1.4rem, 3.2vw, 2rem); letter-spacing: -0.01em; line-height: 1.1; }
-  .ai-save { color: var(--accent); font-size: 0.9rem; font-weight: 500; margin-top: 6px; }
-  .ba { margin: clamp(28px, 4vw, 40px) auto 0; max-width: 560px; }
-  .ba video { display: block; width: 100%; aspect-ratio: 1 / 1; border: 1px solid var(--line); border-radius: 2px; background: #0B0B0C; cursor: pointer; }
-  .ba figcaption { margin-top: 10px; font-size: 14px; color: var(--muted, #9a9a9a); text-align: center; }
-  .vs { display: grid; gap: 16px; margin-top: clamp(32px, 5vw, 48px); }
-  .vs-col { border: 1px solid var(--line); border-radius: 2px; padding: clamp(22px, 3vw, 28px); }
-  .vs-col.win { border-color: var(--accent); background: #141414; }
-  .vs-col h4 { margin: 0 0 14px; font-family: var(--display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; }
-  .vs-col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; color: var(--muted); font-weight: 300; }
-  .vs-col li::before { content: "✕"; margin-right: 0.6em; color: #8a8a84; }
-  .vs-col.win ul { color: var(--text, #f5f5f0); }
-  .vs-col.win li::before { content: "✓"; color: var(--accent); }
-  @media (min-width: 760px) { .vs { grid-template-columns: 1fr 1fr; } }
-  .ai-alt { margin-top: 22px; color: var(--muted); font-weight: 300; }
-  .ai-alt a { color: var(--accent); }
-  @media (min-width: 760px) { .ai-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (min-width: 620px) {
-    .choices.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .trial { display: grid; grid-template-columns: 1fr auto; column-gap: 40px; align-items: center; }
-    .trial .btn { margin-top: 0; grid-column: 2; grid-row: 1; }
-    .trial .checks { grid-column: 1 / -1; }
-  }
-  @media (min-width: 760px) {
-    .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  }
-  @media (min-width: 940px) {
-    .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .builder { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 56px; align-items: start; }
-    .quote-card { position: sticky; top: calc(var(--header-h) + 40px); margin-top: 34px; }
-    .contact-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 72px; align-items: start; }
-  }
-
-  /* ---------- Motion ---------- */
-  /* Buttons: lift on hover, arrow nudges forward */
-  .btn { transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  .btn:hover { transform: translateY(-2px); }
-  .btn:active { transform: translateY(0) scale(0.98); }
-  .btn span[aria-hidden] { display: inline-block; transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  .btn:hover span[aria-hidden] { transform: translateX(5px); }
-  .choice { transition: border-color 0.15s, transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  .choice:hover { transform: translateY(-2px); }
-  .ticker:hover .ticker-track { animation-play-state: paused; }
-
-  /* Hero: plays once when the page opens */
-  .hero h1 .line { overflow: hidden; padding: 0.08em 0.04em; margin: -0.08em -0.04em; }
-  .hero h1 .line > span { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both; }
-  .hero h1 .line + .line > span { animation-delay: 0.3s; }
-  .tag { animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.05s both; }
-  .tag::before { animation: pulse 2.4s ease-out 1s infinite; }
-  .hero-lede { animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.55s both; }
-  .hero-actions { animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.68s both; }
-  .stats { animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.82s both; }
-  .hero-ghost { animation: ghost-in 1.6s ease-out 0.4s both; will-change: transform; }
-  .site-header { animation: drop-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  @keyframes rise { from { transform: translateY(110%); } to { transform: none; } }
-  @keyframes fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-  @keyframes ghost-in { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes drop-in { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
-  @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(236, 254, 106, 0.55); }
-    70%, 100% { box-shadow: 0 0 0 8px rgba(236, 254, 106, 0); }
-  }
-
-  /* Scroll reveals: only switched on by the script, so nothing hides without it */
-  .motion [data-reveal] {
-    opacity: 0; transform: translateY(26px);
-    transition: opacity 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms), transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
-  }
-  .motion [data-reveal].in { opacity: 1; transform: none; }
-  .motion .eyebrow[data-reveal]::before { transform: scaleX(0); transform-origin: left; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--d, 0ms) + 250ms); }
-  .motion .eyebrow[data-reveal].in::before { transform: scaleX(1); }
-  .motion .step[data-reveal]:not(.in)::before { transform: scaleX(0); }
-  .motion .step[data-reveal]::before { transition-delay: calc(var(--d, 0ms) + 350ms); }
-  .quote-card.bump { animation: bump 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  @keyframes bump { 40% { box-shadow: 0 0 0 4px rgba(236, 254, 106, 0.18); } 100% { box-shadow: 0 0 0 0 rgba(236, 254, 106, 0); } }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .btn:hover, .choice:hover { transform: none; }
-  }
+@media(max-width:760px){
+ header nav a:not(.k){display:none}
+ header{height:60px}
+ .say{grid-template-columns:1fr;gap:18px;padding-block:14px 66px}
+ h1{font-size:clamp(46px,14.4vw,64px)}
+ .go{max-width:none}.go p{margin-bottom:14px;font-size:17px;max-width:34ch}
+ .btn{padding:15px 22px}
+ .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;gap:18px;padding-block:28px 100px}
+ .cells{height:42px}.cells i{background-image:url(clips/strip7.jpg)}
+ .steps{align-self:start;display:grid;overflow:hidden}.steps li{grid-area:1/1;opacity:0;padding:0;font-size:32px;height:2.25em}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="logo" href="#top" aria-label="Editoryx home">Editor<span class="accent">yx</span></a>
-    <nav class="site-nav" aria-label="Main">
-      <a class="btn btn-ghost" href="#ai">Editoryx AI</a>
-      <a class="btn btn-accent" href="#pricing">Subscribe</a>
-    </nav>
+<section class="hero" id="top">
+  <header class="pad"><a class="logo" href="#top">Editoryx</a><nav aria-label="Main"><a href="#demo">See it work</a><a href="studio.html">Try it</a><a href="#ai">AI edits</a><a class="k" href="#human">Human editors</a><a href="#questions">Questions</a><a class="k in" href="https://portal.editoryx.co/login">Log in</a></nav></header>
+  <div class="say pad">
+    <h1>Your videos, edited by tomorrow.</h1>
+    <div class="go"><p>Upload a clip. Editoryx AI cuts it, captions it and sends it back within 24 hours.</p><a class="btn" href="#ai">Try it on one video</a></div>
   </div>
-</header>
-
-<main>
-  <section class="hero" id="top">
-    <div class="hero-ghost" aria-hidden="true">EDIT</div>
-    <div class="wrap">
-      <p class="tag">New: Editoryx AI — Est. 2025</p>
-      <h1><span class="line"><span>Upload raw.</span></span><span class="line"><span class="accent">Post ready.</span></span></h1>
-      <p class="hero-lede">Editoryx AI edits your videos for you: cuts, captions, zooms and clean sound, back within 24 hours. No apps to learn, no timeline to fight. Prefer a person? Our human editors are still here.</p>
-      <div class="hero-actions">
-        <a class="btn btn-accent" href="#ai">Try Editoryx AI</a>
-        <a class="btn btn-ghost" href="#pricing">Human editing plans</a>
-      </div>
-      <ul class="stats">
-        <li><div class="stat-num" data-count="15" data-prefix="$">$15</div><div class="stat-label">Per AI reel edit</div></li>
-        <li><div class="stat-num" data-count="24" data-suffix="h">24h</div><div class="stat-label">AI edits back within</div></li>
-        <li><div class="stat-num" data-count="48" data-suffix="h">48h</div><div class="stat-label">Human edits, avg</div></li>
-        <li><div class="stat-num" data-count="25" data-prefix="$">$25</div><div class="stat-label">Per human reel, starting</div></li>
-      </ul>
-    </div>
-  </section>
-
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <div class="ticker-group">
-        <span>Reels</span><span>Long form</span><span>Captions</span><span>Music sync</span><span>AI effects</span><span>Color grade</span><span>Animations</span><span>Clean cuts</span><span>Graphics</span>
-      </div>
-      <div class="ticker-group">
-        <span>Reels</span><span>Long form</span><span>Captions</span><span>Music sync</span><span>AI effects</span><span>Color grade</span><span>Animations</span><span>Clean cuts</span><span>Graphics</span>
-      </div>
-    </div>
+  <div class="wall" id="wall" role="img" aria-label="Videos sliding past an editing line, changing from before to after">
+    <div class="track" id="track"></div>
+    <div class="head" id="ph"><span class="tag a">After</span><span class="tag b">Before</span></div>
   </div>
+</section>
 
-  <section class="section" id="ai">
-    <div class="wrap">
-      <p class="eyebrow">New · Editoryx AI</p>
-      <h2>Raw footage in.<br>Finished edit out.</h2>
-      <p class="lede">Pay, drop your clips into your private studio, and Editoryx AI does the edit. No software to learn, no back-and-forth.</p>
-
-      <figure class="ba">
-        <video src="before-after-ai.mp4" poster="before-after-ai.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Raw upload next to the same clip edited by Editoryx AI"></video>
-        <figcaption>Same clip: the raw upload, and what Editoryx AI sent back. Tap for sound.</figcaption>
-      </figure>
-
-      <div class="ai-grid">
-        <div class="ai-card">
-          <span class="pill">Try it</span>
-          <h3>Trial reel</h3>
-          <p class="trial-price">$10<small>one reel</small></p>
-          <p class="trial-desc">See what Editoryx AI does with one of your clips.</p>
-          <a class="btn btn-accent" href="https://buy.stripe.com/eVqeV6fn011D8gn9iP2Nq0T">Try Editoryx AI <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="ai-card featured">
-          <span class="pill">Most popular</span>
-          <h3>Reel edits</h3>
-          <p class="trial-price">$15<small>per reel</small></p>
-          <p class="trial-desc">Short videos for Reels, TikTok and Shorts. Buy 1 to 20 at a time.</p>
-          <a class="btn btn-accent" href="https://buy.stripe.com/00wdR24ImeSt8gn2Ur2Nq0R">Get reel edits <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="ai-card">
-          <span class="pill">YouTube</span>
-          <h3>Long video edits</h3>
-          <p class="trial-price">$45<small>per video</small></p>
-          <p class="trial-desc">Full videos up to 30 minutes, tightened and captioned.</p>
-          <a class="btn btn-accent" href="https://buy.stripe.com/28E6oA3Ei8u50NV8eL2Nq0S">Get long edits <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-
-      <h3 class="ai-sub">Why not just edit it yourself?</h3>
-      <div class="vs">
-        <div class="vs-col">
-          <h4>Editing it yourself</h4>
-          <ul>
-            <li>Hours in an editing app for every video</li>
-            <li>Fixing auto-captions word by word</li>
-            <li>Guessing where to cut and zoom</li>
-            <li>Learning new tools and trends</li>
-          </ul>
-        </div>
-        <div class="vs-col win">
-          <h4>Editoryx AI</h4>
-          <ul>
-            <li>Upload and get back to creating</li>
-            <li>Captions synced to your voice, checked before delivery</li>
-            <li>Reads your niche: calm videos stay calm, hype videos hit hard</li>
-            <li>Learns your style from videos you love, plus a free round of changes</li>
-          </ul>
-        </div>
-      </div>
-
-      <h3 class="ai-sub">Long + short together</h3>
-      <p class="lede">Most creators post a long video and cut reels from it. Bundle them and save.</p>
-      <div class="ai-grid">
-        <div class="ai-card">
-          <span class="pill">Bundle</span>
-          <h3>Starter</h3>
-          <p class="trial-price">$89</p>
-          <p class="ai-save">Save $16</p>
-          <p class="trial-desc">1 long video + 4 reel edits. Cut the reels from your long video, or upload separate clips.</p>
-          <a class="btn btn-accent" href="https://buy.stripe.com/14AbIU2AeaCd4077aH2Nq0U">Get Starter <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="ai-card featured">
-          <span class="pill">Best value</span>
-          <h3>Creator</h3>
-          <p class="trial-price">$329</p>
-          <p class="ai-save">Save $91</p>
-          <p class="trial-desc">4 long videos + 16 reel edits. About a month of content.</p>
-          <a class="btn btn-accent" href="https://buy.stripe.com/3cI28k1wah0BgMT52z2Nq0V">Get Creator <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="ai-card">
-          <span class="pill">Your mix</span>
-          <h3>Build your own</h3>
-          <p class="trial-price">$15<small>and up</small></p>
-          <p class="trial-desc">Choose how many reels ($15 each) and long videos ($45 each) at checkout.</p>
-          <a class="btn btn-accent" href="https://buy.stripe.com/bJe9AMfn0h0B407bqX2Nq0W">Build my pack <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-
-      <ul class="checks ai-does">
-        <li>Cuts dead air and mistakes</li>
-        <li>Captions synced to your voice</li>
-        <li>Gentle zooms on key lines</li>
-        <li>Sound cleanup</li>
-        <li>Matches the tone of your niche</li>
-        <li>Upload reference videos and it copies the style</li>
-        <li>Leave notes on every upload</li>
-        <li>One free round of changes</li>
-        <li>Quality-checked before delivery</li>
-        <li>Back within 24 hours</li>
-      </ul>
-      <p class="ai-alt">After you pay, you go straight to your private studio to upload your videos and style references. Want a person to edit instead? <a href="#pricing">See human editing plans</a>.</p>
-    </div>
-  </section>
-
-  <section class="section" id="how">
-    <div class="wrap">
-      <p class="eyebrow">Human editing</p>
-      <h2>Simple as it gets.</h2>
-      <p class="lede">Four steps between raw footage and publish-ready content.</p>
-      <ol class="steps">
-        <li class="step">
-          <div class="step-num" aria-hidden="true">01</div>
-          <h3>Build Your Plan</h3>
-          <p>Pick your content type, quality level, and how many videos you need. See your quote, then subscribe.</p>
-        </li>
-        <li class="step">
-          <div class="step-num" aria-hidden="true">02</div>
-          <h3>Send Your Footage</h3>
-          <p>Drop your raw files and tell us your vision. Our editors get to work immediately.</p>
-        </li>
-        <li class="step">
-          <div class="step-num" aria-hidden="true">03</div>
-          <h3>Approve &amp; Post</h3>
-          <p>Receive your edited content, request revisions if needed, then post with confidence.</p>
-        </li>
-        <li class="step">
-          <div class="step-num" aria-hidden="true">04</div>
-          <h3>Stay Consistent</h3>
-          <p>Your subscription resets monthly. Keep a steady content schedule effortlessly.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section band" id="pricing">
-    <div class="wrap">
-      <p class="eyebrow">Human editing plans</p>
-      <h2>Build your own plan.<br>Pay for what you need.</h2>
-      <p class="lede">Choose your content type, quality level, and how many videos you need per month. Your quote updates as you go.</p>
-
-      <div class="trial">
-        <div>
-          <span class="pill">Try us first</span>
-          <p class="trial-note">Not ready to commit? Start here.</p>
-          <p class="trial-price">$30<small>one-time</small></p>
-          <p class="trial-desc">1 reel edited to your style — no subscription needed</p>
-        </div>
-        <a class="btn btn-accent" href="https://buy.stripe.com/3cI5kwfn0fWxaovcv12Nq05">Get a trial edit <span aria-hidden="true">→</span></a>
-        <ul class="checks">
-          <li>Music sync + captions</li>
-          <li>1 revision included</li>
-          <li>Delivered within 48h</li>
-        </ul>
-      </div>
-
-      <div class="builder">
-        <div class="controls">
-          <fieldset class="group">
-            <legend><span class="group-label">Content type</span></legend>
-            <div class="choices two">
-              <label class="choice">
-                <input type="radio" name="type" value="reels" checked>
-                <span class="choice-name">Reels</span>
-                <span class="choice-note">Short form</span>
-                <span class="choice-rate">from $25/reel</span>
-              </label>
-              <label class="choice">
-                <input type="radio" name="type" value="long">
-                <span class="choice-name">Long form</span>
-                <span class="choice-note">Up to 30 min</span>
-                <span class="choice-rate">from $80/video</span>
-              </label>
-            </div>
-          </fieldset>
-
-          <fieldset class="group">
-            <legend><span class="group-label">Quality level</span></legend>
-            <div class="choices three">
-              <label class="choice">
-                <input type="radio" name="quality" value="basic" checked>
-                <span class="choice-name">Basic</span>
-                <span class="choice-note" data-note="basic">Music + captions</span>
-                <span class="choice-rate" data-rate="basic">$25/reel</span>
-              </label>
-              <label class="choice">
-                <input type="radio" name="quality" value="advanced">
-                <span class="choice-name">Advanced</span>
-                <span class="choice-note" data-note="advanced">Animations + effects</span>
-                <span class="choice-rate" data-rate="advanced">$40/reel</span>
-              </label>
-              <label class="choice">
-                <input type="radio" name="quality" value="premium">
-                <span class="choice-name">Premium</span>
-                <span class="choice-note" data-note="premium">AI effects + color grade</span>
-                <span class="choice-rate" data-rate="premium">$60/reel</span>
-              </label>
-            </div>
-          </fieldset>
-
-          <fieldset class="group">
-            <legend><label class="group-label" for="count">How many per month</label></legend>
-            <div class="stepper">
-              <button type="button" id="minus" aria-label="One fewer">&minus;</button>
-              <input type="number" id="count" min="1" max="200" step="1" value="10" inputmode="numeric">
-              <button type="button" id="plus" aria-label="One more">+</button>
-              <span class="stepper-unit" id="unit">reels/mo</span>
-            </div>
-          </fieldset>
-        </div>
-
-        <aside class="quote-card" aria-label="Your quote">
-          <span class="pill">Your quote</span>
-          <p class="quote-price" id="quotePrice">$250</p>
-          <p class="quote-count" id="quoteCount">10 reels/mo</p>
-          <p class="quote-rate" id="quoteRate">$25/reel</p>
-          <ul class="checks">
-            <li id="featA">Music</li>
-            <li id="featB">Captions</li>
-          </ul>
-          <p class="sr-only" id="liveSummary" aria-live="polite"></p>
-          <a class="btn btn-accent" id="subscribeBtn" href="https://buy.stripe.com/14A6oAa2GdOpaov3Yv2Nq0F" target="_blank" rel="noopener">Subscribe <span aria-hidden="true">→</span></a>
-          <p class="quote-note" id="quoteNote">At checkout, set the quantity to <strong>10</strong> to match this quote.</p>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="contact">
-    <div class="wrap contact-grid">
-      <div>
-        <p class="eyebrow">Get started</p>
-        <h2>Ready to<br><span class="accent">subscribe?</span></h2>
-        <p class="lede">Build your plan above and subscribe instantly. Once you're in, fill out the form below so we can get your first edits started right away.</p>
-        <ul class="contact-points">
-          <li><span class="icon-box" aria-hidden="true">✉️</span><a href="mailto:hello@editoryx.co">hello@editoryx.co</a></li>
-          <li><span class="icon-box" aria-hidden="true">⚡</span>First edits delivered within 48 hours</li>
-          <li><span class="icon-box" aria-hidden="true">▶️</span><a class="link" href="https://www.youtube.com/@Editoryx-j7l" target="_blank" rel="noopener">Watch us on YouTube →</a></li>
-        </ul>
-      </div>
-
-      <form class="onboard" id="requestForm" action="mailto:hello@editoryx.co" method="post" enctype="text/plain">
-        <h3>New client onboarding</h3>
-
-        <div class="row two">
-          <div class="field">
-            <label for="firstName">First name</label>
-            <input type="text" id="firstName" name="First name" autocomplete="given-name" placeholder="Alex" required>
-          </div>
-          <div class="field">
-            <label for="lastName">Last name</label>
-            <input type="text" id="lastName" name="Last name" autocomplete="family-name" placeholder="Johnson" required>
-          </div>
-        </div>
-        <div class="field">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="Email" autocomplete="email" placeholder="alex@yourchannel.com" required>
-        </div>
-        <div class="field">
-          <span class="field-label">Your plan</span>
-          <div class="plan-box">
-            <span id="recapText">10 reels a month, Basic quality</span>
-            <span class="plan-quote" id="recapQuote">$250/mo</span>
-          </div>
-          <a class="plan-change" href="#pricing">Change plan</a>
-          <input type="hidden" name="Plan" id="planField" value="">
-          <input type="hidden" name="Quote" id="quoteField" value="">
-        </div>
-        <div class="field">
-          <label for="platforms">What platform(s) do you post on?</label>
-          <input type="text" id="platforms" name="Platforms" placeholder="Instagram, TikTok, YouTube…">
-        </div>
-        <div class="field">
-          <label for="contentStyle">Describe your content style</label>
-          <textarea id="contentStyle" name="Content style" placeholder="E.g. fast-paced gaming content, lifestyle vlogs, business tips…"></textarea>
-        </div>
-        <div class="field">
-          <label for="references">Any reference videos or creators you love?</label>
-          <textarea id="references" name="References" placeholder="Drop links or names — helps us match your style"></textarea>
-        </div>
-
-        <button class="btn btn-accent" type="submit" id="sendBtn">Submit onboarding <span aria-hidden="true">→</span></button>
-        <p class="form-status" id="formStatus" role="status"></p>
-      </form>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <a class="logo" href="#top" aria-label="Editoryx home">Editor<span class="accent">yx</span></a>
-    <nav class="footer-nav" aria-label="Footer">
-      <a href="#ai">Editoryx AI</a>
-      <a href="#how">How it works</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#contact">Contact</a>
-      <a href="/motion">Motion ads</a>
-    </nav>
-    <p class="copyright">&copy; 2026 Editoryx. All rights reserved.</p>
+<section class="demo" id="demo">
+  <div class="pin pad">
+    <ol class="steps" id="steps">
+      <li>This is the clip you send.</li>
+      <li>We cut the pauses and mistakes.</li>
+      <li>We frame you for phones.</li>
+      <li>We add captions that match your voice.</li>
+    </ol>
+    <div class="stage" id="stage"><div class="clip" id="clip"><video id="vid" muted playsinline preload="auto"></video><div class="cap" id="cap"></div></div></div>
+    <div class="line" id="line"><span class="time" id="time"></span><div class="cells" id="cells"></div><div class="head" id="ph2"></div></div>
   </div>
-</footer>
+</section>
+
+<section class="yours pad" id="try">
+  <div><h2>You pick the look.</h2>
+    <p>Add your clip and a note. Then, if you want, show us a video you love or a screenshot of captions you like, and we'll go for that look.</p>
+    <p>Not sure what you want? Search your niche, see which videos are taking off, and pick one.</p>
+    <a class="btn" href="studio.html">Try the edit page</a></div>
+  <a class="shot" href="studio.html" aria-label="Try the edit page"><img src="clips/try-page.jpg" width="1200" height="760" alt="The Editoryx edit page with a clip added, a style picked and the Edit my video button" loading="lazy"></a>
+</section>
+
+<section class="ai pad" id="ai">
+  <div class="trial">
+    <h2>Try one reel first.</h2>
+    <div><p><strong>$10</strong> for your first reel. No subscription, and one free round of changes.</p><a class="btn neon" href="https://buy.stripe.com/eVqeV6fn011D8gn9iP2Nq0T">Edit my first reel</a></div>
+  </div>
+  <h3 class="sub">Need more than one?</h3>
+  <ul class="packs">
+<li><a href="https://buy.stripe.com/00wdR24ImeSt8gn2Ur2Nq0R"><b>Reels</b><span>Buy 1 to 20 at a time</span><strong>$15 each</strong><em>Get reels</em></a></li>
+<li><a href="https://buy.stripe.com/28E6oA3Ei8u50NV8eL2Nq0S"><b>Long videos</b><span>Up to 30 minutes each</span><strong>$45 each</strong><em>Get long videos</em></a></li>
+<li><a href="https://buy.stripe.com/14AbIU2AeaCd4077aH2Nq0U"><b>Starter pack</b><span>1 long video and 4 reels. Saves $16.</span><strong>$89</strong><em>Get Starter</em></a></li>
+<li><a href="https://buy.stripe.com/3cI28k1wah0BgMT52z2Nq0V"><b>Creator pack</b><span>4 long videos and 16 reels. Saves $91.</span><strong>$329</strong><em>Get Creator</em></a></li>
+<li><a href="https://buy.stripe.com/bJe9AMfn0h0B407bqX2Nq0W"><b>Your own mix</b><span>Pick how many of each at checkout</span><strong>From $15</strong><em>Build a mix</em></a></li>
+  </ul>
+</section>
+
+<section class="human pad" id="human">
+  <div class="intro"><h2>Want a person on it?</h2><p>Our editors do animation, effects and color too. Tell us how much you post and pay by the month.</p></div>
+  <form class="plan" id="plan">
+    <fieldset><legend>What do you make?</legend><div class="opts two">
+      <label><input type="radio" name="type" value="reels" checked><span><b>Reels</b><small>Short videos</small></span></label>
+      <label><input type="radio" name="type" value="long"><span><b>Long videos</b><small>Up to 30 minutes</small></span></label></div></fieldset>
+    <fieldset><legend>How polished?</legend><div class="opts three">
+      <label><input type="radio" name="q" value="basic" checked><span><b>Basic</b><small data-n="basic"></small></span></label>
+      <label><input type="radio" name="q" value="advanced"><span><b>Advanced</b><small data-n="advanced"></small></span></label>
+      <label><input type="radio" name="q" value="premium"><span><b>Premium</b><small data-n="premium"></small></span></label></div></fieldset>
+    <fieldset><legend>How many a month?</legend><div class="count"><button type="button" id="less" aria-label="One fewer">&minus;</button><input id="n" inputmode="numeric" aria-label="Videos a month" value="10"><button type="button" id="more" aria-label="One more">+</button></div></fieldset>
+    <div class="quote"><p aria-live="polite"><strong id="total"></strong> <span id="each"></span></p><a class="btn" id="sub" href="#">Subscribe</a><small id="note"></small></div>
+  </form>
+  <p class="alt">Not ready for a plan? <a href="https://buy.stripe.com/3cI5kwfn0fWxaovcv12Nq05">Try one human-edited reel for $30</a>, delivered within 48 hours.</p>
+  <details class="onb" id="start"><summary>Just subscribed? Tell us about your videos</summary>
+    <form id="onb"><label>Your name<input id="o-name" autocomplete="name" required></label><label>Email<input id="o-email" type="email" autocomplete="email" required></label><label>Where do you post?<input id="o-where" placeholder="Instagram, TikTok, YouTube"></label><label>Creators or videos you want to look like<textarea id="o-refs" rows="3"></textarea></label><button class="btn" type="submit">Write the email</button><p id="o-msg" role="status">This opens your email app with everything filled in. Or write to hello@editoryx.co.</p></form>
+  </details>
+</section>
+
+<section class="qs pad" id="questions"><h2>Questions</h2><div>
+<details><summary>How do I send my videos?</summary><p>Right after you pay, you make a password and land on your edit page. Drop your clips there, add notes or a style you want to match, and press Edit. Log in any time to see your edits. You can <a href="studio.html">try the page</a> before you buy.</p></details>
+<details><summary>What if I want something changed?</summary><p>Every AI edit comes with one free round of changes. Tell us what to fix and we send it back.</p></details>
+<details><summary>How long does it take?</summary><p>AI edits come back within 24 hours. Human edits usually take about 48.</p></details>
+<details><summary>Does anyone check the AI's work?</summary><p>Yes. A person looks at every edit before you get it.</p></details>
+<details><summary>AI or a human editor?</summary><p>Start with AI if you mostly need clean cuts and captions. Go with a person if you want animation, effects or color work every month.</p></details>
+<details><summary>How long can my video be?</summary><p>Long videos can be up to 30 minutes.</p></details>
+</div></section>
+
+<section class="end pad"><h2>Now try it with yours.</h2><a class="btn" href="#ai">Try it on one video</a></section>
+
+<footer class="pad"><a class="logo" href="#top">Editoryx</a><nav aria-label="Footer"><a href="/motion">Motion ads</a><a href="https://www.youtube.com/@Editoryx-j7l">YouTube</a><a href="mailto:hello@editoryx.co">hello@editoryx.co</a></nav><p>&copy; 2026 Editoryx</p></footer>
 
 <script>
-(function () {
-  /* ------------------------------------------------------------------
-     SETTINGS
-     Where the form goes. Leave FORM_ENDPOINT empty and the form opens
-     the visitor's email app with everything filled in, addressed to
-     CONTACT_EMAIL. If you use a form service (Formspree, Basin, etc.),
-     paste its URL between the quotes and submissions go there instead.
-  ------------------------------------------------------------------ */
-  var FORM_ENDPOINT = "";
-  var CONTACT_EMAIL = "hello@editoryx.co";
+const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-  /* PRICES: what one video costs, in dollars. Change a number here and
-     every quote on the page follows. */
-  /* STRIPE LINKS: one checkout link per price. Each is a monthly
-     per-video price with adjustable quantity, so the customer sets
-     how many videos they want on the Stripe page. */
-  var LINKS = {
-    reels: {
-      basic:    "https://buy.stripe.com/14A6oAa2GdOpaov3Yv2Nq0F",
-      advanced: "https://buy.stripe.com/bJebIUb6K25H8gn7aH2Nq0G",
-      premium:  "https://buy.stripe.com/7sYcMY3Ei39L54beD92Nq0H"
-    },
-    long: {
-      basic:    "https://buy.stripe.com/aFacMYa2GbGh40752z2Nq0I",
-      advanced: "https://buy.stripe.com/4gM3co4Imh0Baov52z2Nq0J",
-      premium:  "https://buy.stripe.com/dRmeV65Mq6lX7cjbqX2Nq0K"
-    }
-  };
-  var RATES = {
-    reels: { basic: 25, advanced: 40, premium: 60 },
-    long:  { basic: 80, advanced: 120, premium: 160 }
-  };
-  var TIERS = {
-    reels: {
-      basic: ["Music", "Captions"],
-      advanced: ["Animations", "Effects"],
-      premium: ["AI effects", "Color grade"]
-    },
-    long: {
-      basic: ["Clean cuts", "Music"],
-      advanced: ["Animations", "Graphics"],
-      premium: ["AI effects", "Full production"]
-    }
-  };
-  var TIER_NAMES = { basic: "Basic", advanced: "Advanced", premium: "Premium" };
-  var MIN = 1, MAX = 200;
-  var REDUCE_MOTION = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  var shownQuote = null, quoteFrame = 0;
-
-  function el(id) { return document.getElementById(id); }
-  var countInput = el("count");
-  var form = el("requestForm");
-  var status = el("formStatus");
-  var sendBtn = el("sendBtn");
-
-  function checked(name) {
-    return document.querySelector('input[name="' + name + '"]:checked').value;
-  }
-  function getCount() {
-    var n = parseInt(countInput.value, 10);
-    if (isNaN(n)) n = MIN;
-    return Math.min(MAX, Math.max(MIN, n));
-  }
-  function money(n) { return "$" + n.toLocaleString("en-US"); }
-  function lower(s) { return s === "AI effects" ? s : s.charAt(0).toLowerCase() + s.slice(1); }
-
-  // The quote counts up or down to its new value instead of snapping
-  function rollQuote(target) {
-    var node = el("quotePrice");
-    var finalText = money(target);
-    cancelAnimationFrame(quoteFrame);
-    if (shownQuote === null || shownQuote === target || REDUCE_MOTION || !window.requestAnimationFrame) {
-      shownQuote = target;
-      node.textContent = finalText;
-      node.style.setProperty("--chars", finalText.length);
-      return;
-    }
-    var from = shownQuote, start = null, dur = 420;
-    node.style.setProperty("--chars", Math.max(finalText.length, money(from).length));
-    var card = node.parentNode;
-    card.classList.remove("bump"); void card.offsetWidth; card.classList.add("bump");
-    function tick(now) {
-      if (start === null) start = now;
-      var t = Math.min(1, (now - start) / dur);
-      var eased = 1 - Math.pow(1 - t, 3);
-      shownQuote = Math.round(from + (target - from) * eased);
-      node.textContent = money(shownQuote);
-      if (t < 1) { quoteFrame = requestAnimationFrame(tick); }
-      else { shownQuote = target; node.textContent = finalText; node.style.setProperty("--chars", finalText.length); }
-    }
-    quoteFrame = requestAnimationFrame(tick);
-  }
-
-  function render() {
-    var type = checked("type");
-    var quality = checked("quality");
-    var n = getCount();
-    var features = TIERS[type][quality];
-    var rate = RATES[type][quality];
-    var unit = type === "reels" ? "reel" : "video";
-    var units = type === "reels" ? "reels" : "videos";
-    var longName = type === "reels" ? (n === 1 ? "reel" : "reels") : (n === 1 ? "long-form video" : "long-form videos");
-
-    // Highlight the selected cards
-    document.querySelectorAll(".choice").forEach(function (c) {
-      c.classList.toggle("is-on", c.querySelector("input").checked);
-    });
-
-    // Quality cards follow the content type
-    ["basic", "advanced", "premium"].forEach(function (q) {
-      var f = TIERS[type][q];
-      document.querySelector('[data-note="' + q + '"]').textContent = f[0] + " + " + lower(f[1]);
-      document.querySelector('[data-rate="' + q + '"]').textContent = money(RATES[type][q]) + "/" + unit;
-    });
-    el("unit").textContent = units + "/mo";
-
-    // Quote: videos x price per video
-    var total = money(n * rate);
-    rollQuote(n * rate);
-    el("quoteCount").textContent = n + " " + (n === 1 ? unit : units) + "/mo";
-    el("quoteRate").textContent = money(rate) + "/" + unit;
-    el("featA").textContent = features[0];
-    el("featB").textContent = features[1];
-
-    // Subscribe button goes to the checkout for this type + quality
-    el("subscribeBtn").href = LINKS[type][quality];
-    var note = el("quoteNote");
-    note.textContent = "";
-    note.appendChild(document.createTextNode("At checkout, set the quantity to "));
-    var strong = document.createElement("strong");
-    strong.textContent = n;
-    note.appendChild(strong);
-    note.appendChild(document.createTextNode(" to match this quote."));
-
-    var summary = n + " " + longName + " a month, " + TIER_NAMES[quality] + " quality";
-    el("recapText").textContent = summary;
-    el("recapQuote").textContent = total + "/mo";
-    el("planField").value = summary + " (" + features[0] + " + " + features[1] + ")";
-    el("quoteField").value = total + " a month (" + money(rate) + " per " + unit + ")";
-    el("liveSummary").textContent = summary + ". Quote: " + total + " a month.";
-  }
-
-  document.querySelectorAll('input[name="type"], input[name="quality"]').forEach(function (r) {
-    r.addEventListener("change", render);
+// wall: each clip file holds the before (left half) and after (right half), so both sides always stay in sync
+const names=['talk','lake','reel','couch'], track=$('#track'), wall=$('#wall');
+const vids=names.map((n,i)=>{const v=document.createElement('video');v.src=`clips/${n}.mp4`;v.still=new Image();v.still.src=`clips/${n}.jpg`;v.muted=v.loop=v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');v.setAttribute('muted','');v.style.cssText='position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none';wall.append(v);if(!still)v.play().catch(()=>{});return v});
+// phones in low power mode wait for a touch before any video can play
+addEventListener('touchend',()=>{if(!still)vids.forEach(v=>v.paused&&seen&&v.play().catch(()=>{}))},{passive:true});
+// count new video frames, so a clip is only redrawn when its picture changed
+vids.forEach(v=>{v.n=0;if(v.requestVideoFrameCallback){const f=()=>{v.n++;v.requestVideoFrameCallback(f)};v.requestVideoFrameCallback(f)}else v.old=1});
+let tiles=[],W=0,step=0,off=0,vel=0,drag=null,seen=true;
+const HEAD=()=>wall.clientWidth*(innerWidth<760?.5:.6);
+function size(){
+  const H=wall.clientHeight; W=innerWidth<760?Math.min(innerWidth*.56,260):Math.max(230,Math.min(innerWidth*.205,380)); W=Math.max(W,H*9/16); step=W+(innerWidth<760?8:12);
+  let n=names.length; while(n*step<wall.clientWidth+step*2)n+=names.length;
+  if(tiles.length!==n){track.innerHTML='';tiles=Array.from({length:n},(_,i)=>{const c=document.createElement('canvas');c.width=360;c.height=640;track.append(c);return{c,x:c.getContext('2d',{alpha:false}),v:vids[i%names.length]}})}
+  tiles.forEach(t=>{t.c.style.width=W+'px';t.c.style.height=W*16/9+'px'}); $('#ph').style.left=HEAD()+'px';
+}
+const v0=t=>t.v.old?Math.floor(t.v.currentTime*24):t.v.n;
+function wallFrame(dt){
+  if(!drag){off+=(still?0:46)*dt+vel*dt;vel*=Math.pow(.04,dt)}
+  const span=tiles.length*step,h=HEAD();
+  tiles.forEach((t,i)=>{
+    let x=((i*step-off)%span+span)%span-step; t.c.style.transform=`translate3d(${x}px,0,0)`;
+    const pic=t.v.readyState>=2?t.v:t.v.still; if(x>wall.clientWidth||x<-W||(pic===t.v.still&&!(pic.complete&&pic.naturalWidth)))return;
+    const s=Math.round(Math.max(0,Math.min(1,(h-x)/W))*360);
+    const n=pic===t.v?v0(t):-1; if(t.s===s&&t.n===n)return; t.s=s;t.n=n;
+    if(s>0)t.x.drawImage(pic,360,0,s,640,0,0,s,640);
+    if(s<360)t.x.drawImage(pic,s,0,360-s,640,s,0,360-s,640);
   });
-  countInput.addEventListener("input", render);
-  countInput.addEventListener("blur", function () { countInput.value = getCount(); render(); });
-  el("minus").addEventListener("click", function () {
-    countInput.value = Math.max(MIN, getCount() - 1); render();
-  });
-  el("plus").addEventListener("click", function () {
-    countInput.value = Math.min(MAX, getCount() + 1); render();
-  });
+}
+wall.onpointerdown=e=>{drag={x:e.clientX,t:performance.now()};vel=0;wall.setPointerCapture(e.pointerId)};
+wall.onpointermove=e=>{if(!drag)return;const d=drag.x-e.clientX,n=performance.now();off+=d;vel=d/Math.max(8,n-drag.t)*1000;drag={x:e.clientX,t:n}};
+wall.onpointerup=wall.onpointercancel=()=>{drag=null};
 
-  function val(id) { return el(id).value.trim(); }
+// the clip that edits itself (times are from the real edit)
+const DUR=14,KEEP=[[.3,1],[1.45,2.8],[2.95,3.7],[4.28,5.8],[6.7,7.35],[8.2,9.5],[10.1,13.3]],vid=$('#vid'),cells=$('#cells'),cap=$('#cap');
+const segs=[];{let t=0;KEEP.forEach(([a,b],i)=>{if(a>t)segs.push({a:t,b:a,dead:1});segs.push({a,b,k:i});t=b});segs.push({a:t,b:DUR,dead:1})}
+segs.forEach(s=>{const d=s.b-s.a;s.el=document.createElement('i');s.w=d/DUR*100+'%';s.el.style.cssText=`width:${s.w};background-size:${DUR/d*100}% 100%;background-position:${s.a/(DUR-d)*100}% 0`;cells.append(s.el)});
+const caps=[[.3,1.05,'No pressure.'],[1.45,2.25,'<mark>Zero</mark> pressure.'],[2.25,2.8,'None at all.'],[2.95,3.75,'This is serious.'],[4.28,5.85,'We mean <mark>business.</mark>'],[6.7,9.55,'Today we face'],[10.1,10.95,'the <mark>challenges</mark>'],[10.95,13.35,'that none of you have to face.']];
+const loadDemo=()=>{if(loadDemo.on)return;loadDemo.on=1;fetch("clips/raw_demo.mp4").then(r=>r.blob()).then(b=>vid.src=URL.createObjectURL(b))};
+addEventListener("scroll",loadDemo,{once:true,passive:true});addEventListener("load",()=>setTimeout(loadDemo,1500));
+const clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,k)=>a+(b-a)*k,li=[...$('#steps').children];
+let pos=0,box=[1,1],was='';
+const fit=()=>{box=[$('#stage').clientWidth,$('#stage').clientHeight];was=''};
+// everything below follows the scroll position directly: no steps to wait for, and it runs backwards too
+function draw(s){
+  const cut=clamp(s),frame=clamp(s-1),phone=innerWidth<=760;
+  li.forEach((l,i)=>{const d=Math.abs(s-i);l.style.opacity=phone?clamp(1.6-d*1.2):mix(1,.2,clamp(d));l.style.transform=phone?`translateY(${(i-s)*100}%)`:'none'});
+  segs.forEach(g=>{if(g.dead){g.el.style.width=parseFloat(g.w)*(1-cut)+'%';g.el.style.opacity=1-cut*.8}else g.el.style.boxShadow=`inset ${2*cut}px 0 0 var(--bg)`});
+  const [w,h]=box,w1=Math.min(w,h*16/9),w2=Math.min(w,h*9/16),c=$('#clip');
+  c.style.width=mix(w1,w2,frame)+'px';c.style.height=mix(w1*9/16,w2*16/9,frame)+'px';
+  $('#time').textContent=Math.round(14-4.53*cut)+' seconds';
+}
+function demoFrame(dt){
+  const d=$('#demo').getBoundingClientRect();
+  if(d.top>innerHeight||d.bottom<0){vid.paused||vid.pause();return}
+  const goal=clamp(-d.top/(d.height-innerHeight)*1.12)*3;
+  pos=still?goal:pos+(goal-pos)*(1-Math.exp(-dt*16)); if(Math.abs(goal-pos)<.002)pos=goal;
+  const key=pos.toFixed(3); if(key!==was){draw(pos);was=key}
+  if(vid.paused&&!still&&vid.readyState>1)vid.play().catch(()=>{});
+  const t=Math.min(DUR-.01,vid.currentTime),i=segs.findIndex(g=>t<g.b),g=segs[i],skip=pos>.5;
+  if(!vid.seeking&&(vid.ended||t>DUR-.08||(skip&&g.dead)))vid.currentTime=t>DUR-.08||i===segs.length-1?(skip?.3:0):g.b+.01;
+  vid.style.transform=pos>1.6&&g.k%2?'scale(1.12)':'none';
+  $('#ph2').style.transform=`translateX(${g.el.offsetLeft+g.el.offsetWidth*(t-g.a)/(g.b-g.a)}px)`;
+  const k=caps.find(c=>t>=c[0]&&t<c[1]); cap.style.opacity=k?clamp((pos-2)*2):0; if(k&&cap.dataset.k!==k[2]){cap.innerHTML=k[2];cap.dataset.k=k[2]}
+}
 
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    countInput.value = getCount();
-    render();
-    status.className = "form-status";
+// monthly human plans: each link is a price per video, and the buyer sets how many at checkout
+const PLANS={reels:{basic:[25,'Music and captions','14A6oAa2GdOpaov3Yv2Nq0F'],advanced:[40,'Animations and effects','bJebIUb6K25H8gn7aH2Nq0G'],premium:[60,'AI effects and color','7sYcMY3Ei39L54beD92Nq0H']},
+ long:{basic:[80,'Clean cuts and music','aFacMYa2GbGh40752z2Nq0I'],advanced:[120,'Animations and graphics','4gM3co4Imh0Baov52z2Nq0J'],premium:[160,'AI effects, full production','dRmeV65Mq6lX7cjbqX2Nq0K']}};
+const pf=$('#plan'),nIn=$('#n'),cnt=()=>Math.max(1,Math.min(200,parseInt(nIn.value)||1));
+let plan='';
+function quote(){
+  const T=pf.type.value,Q=pf.q.value,n=cnt(),[rate,,link]=PLANS[T][Q],u=T==='reels'?'reel':'long video';
+  for(const k in PLANS[T])document.querySelector(`[data-n=${k}]`).textContent=PLANS[T][k][1];
+  $('#total').textContent='$'+(n*rate).toLocaleString('en-US'); $('#each').textContent=`a month, $${rate} per ${u}`;
+  $('#sub').href='https://buy.stripe.com/'+link; $('#note').textContent=n===1?'Leave the quantity at 1 at checkout.':`At checkout, set the quantity to ${n}.`;
+  plan=`${n} ${u}${n===1?'':'s'} a month, ${Q[0].toUpperCase()+Q.slice(1)}, $${n*rate} a month`;
+}
+pf.oninput=quote;pf.onsubmit=e=>e.preventDefault();nIn.onblur=()=>{nIn.value=cnt();quote()};
+$('#less').onclick=()=>{nIn.value=Math.max(1,cnt()-1);quote()};$('#more').onclick=()=>{nIn.value=Math.min(200,cnt()+1);quote()};quote();
+$('#onb').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim()||'-';
+  location.href='mailto:hello@editoryx.co?subject='+encodeURIComponent('New client: '+v('#o-name'))+'&body='+encodeURIComponent(`Plan: ${plan}\nName: ${v('#o-name')}\nEmail: ${v('#o-email')}\nPosts on: ${v('#o-where')}\nWants to look like: ${v('#o-refs')}`);
+  $('#o-msg').textContent='Your email app should open. Press send to finish. If it didn\u2019t open, write to hello@editoryx.co.'};
 
-    var data = {
-      "Plan": el("planField").value,
-      "Quote": el("quoteField").value,
-      "First name": val("firstName"),
-      "Last name": val("lastName"),
-      "Email": val("email"),
-      "Platforms": val("platforms"),
-      "Content style": val("contentStyle"),
-      "References": val("references")
-    };
-
-    if (FORM_ENDPOINT) {
-      sendBtn.disabled = true;
-      status.textContent = "Submitting your onboarding…";
-      fetch(FORM_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(data)
-      }).then(function (res) {
-        if (!res.ok) throw new Error("Request failed");
-        form.reset();
-        render();
-        status.textContent = "Onboarding submitted. We'll email " + data["Email"] + " to confirm and get started.";
-      }).catch(function () {
-        status.className = "form-status error";
-        status.innerHTML = 'Your onboarding didn\'t send. Try again, or email it to <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + "</a>.";
-      }).then(function () { sendBtn.disabled = false; });
-      return;
-    }
-
-    var lines = Object.keys(data).map(function (k) { return k + ": " + (data[k] || "-"); });
-    var subject = "New client onboarding: " + el("recapText").textContent + ", " + el("recapQuote").textContent;
-    window.location.href = "mailto:" + CONTACT_EMAIL +
-      "?subject=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(lines.join("\n"));
-    status.textContent = "Your email app should open with your onboarding filled in. Press send to finish.";
-  });
-
-  render();
-})();
-
-/* ---------- Motion: scroll reveals, counting stats, drifting hero text ---------- */
-(function () {
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce || !("IntersectionObserver" in window)) return;
-  try {
-
-  // Mark elements to reveal; siblings marked in one call come in one after another
-  function mark(selector, stagger) {
-    var counts = [];
-    document.querySelectorAll(selector).forEach(function (node) {
-      var entry = null;
-      for (var i = 0; i < counts.length; i++) { if (counts[i].parent === node.parentNode) entry = counts[i]; }
-      if (!entry) { entry = { parent: node.parentNode, n: 0 }; counts.push(entry); }
-      node.setAttribute("data-reveal", "");
-      node.style.setProperty("--d", (entry.n * (stagger || 0)) + "ms");
-      entry.n += 1;
-    });
-  }
-  mark(".section .eyebrow, .section h2, .section .lede", 90);
-  mark(".step", 110);
-  mark(".trial");
-  mark(".group", 100);
-  mark(".quote-card");
-  mark(".contact-points li", 90);
-  mark(".onboard");
-
-  function countUp(node) {
-    var target = parseInt(node.getAttribute("data-count"), 10);
-    var prefix = node.getAttribute("data-prefix") || "";
-    var suffix = node.getAttribute("data-suffix") || "";
-    var start = null, dur = 1300;
-    function tick(now) {
-      if (start === null) start = now;
-      var t = Math.min(1, (now - start) / dur);
-      var eased = 1 - Math.pow(1 - t, 3);
-      node.textContent = prefix + Math.round(target * eased) + suffix;
-      if (t < 1) requestAnimationFrame(tick);
-    }
-    node.textContent = prefix + "0" + suffix;
-    requestAnimationFrame(tick);
-  }
-
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      var node = entry.target;
-      io.unobserve(node);
-      if (node.hasAttribute("data-count")) { setTimeout(function () { countUp(node); }, 900); return; }
-      node.classList.add("in");
-      // Once it has arrived, hand the element back to its normal styles
-      var wait = 1700 + (parseInt(node.style.getPropertyValue("--d"), 10) || 0);
-      setTimeout(function () { node.removeAttribute("data-reveal"); node.classList.remove("in"); node.style.removeProperty("--d"); }, wait);
-    });
-  }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
-  document.querySelectorAll("[data-reveal], [data-count]").forEach(function (node) { io.observe(node); });
-  document.documentElement.classList.add("motion");
-  } catch (err) {
-    document.documentElement.classList.remove("motion");
-    return;
-  }
-
-  // The outlined EDIT behind the hero drifts as you scroll
-  var ghost = document.querySelector(".hero-ghost");
-  var ticking = false;
-  window.addEventListener("scroll", function () {
-    if (ticking || !ghost) return;
-    ticking = true;
-    requestAnimationFrame(function () {
-      var y = window.scrollY || 0;
-      if (y < window.innerHeight * 1.5) ghost.style.transform = "translate3d(" + (y * -0.06) + "px," + (y * 0.18) + "px,0)";
-      ticking = false;
-    });
-  }, { passive: true });
-})();
+let last=performance.now();
+function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;if(seen)wallFrame(dt);demoFrame(dt);requestAnimationFrame(loop)}
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;vids.forEach(v=>seen&&!still?v.play().catch(()=>{}):v.pause())}).observe(wall);
+addEventListener('resize',()=>{size();fit()}); size(); fit(); requestAnimationFrame(loop);
 </script>
-<script>document.querySelectorAll('.ba video').forEach(v=>v.addEventListener('click',()=>{v.muted=!v.muted;if(v.paused)v.play();}));</script>
-</body>
-</html>
+</body></html>
